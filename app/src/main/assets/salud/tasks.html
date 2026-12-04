@@ -290,10 +290,6 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
             <span>Turno del día</span>
           </a>
-          <a href="index.html" class="more-item" role="menuitem">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
-            <span>Sistemas</span>
-          </a>
           <div style="height:1px;background:rgba(0,0,0,0.06);margin:4px 6px;"></div>
           <button type="button" class="more-item" id="toggleAddBtn" role="menuitem">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>
@@ -344,35 +340,31 @@
     </nav>
   </div>
 
+  <script src="turno-session.js"></script>
   <script>
     (function() {
-      var STORAGE_KEY = 'turno_tasks_v1';
-
-      var defaultTasks = [
-        { id: 1, title: 'Revisar eventos y horarios del turno', completed: true },
-        { id: 2, title: 'Comprobar pausas activas y descansos', completed: false },
-        { id: 3, title: 'Seguimiento de casos pendientes', completed: false }
-      ];
-
-      var tasks = [];
-      try {
-        var saved = localStorage.getItem(STORAGE_KEY);
-        if (saved !== null) {
-          tasks = JSON.parse(saved);
-          if (!Array.isArray(tasks)) tasks = [];
-        } else {
-          tasks = JSON.parse(JSON.stringify(defaultTasks));
-          save();
-        }
-      } catch(e) {
-        tasks = [];
+      var activeUser = window.TurnoSession ? window.TurnoSession.getActiveUsername() : null;
+      if (!activeUser) {
+        location.replace('turno-del-dia.html');
+        return;
       }
 
+      var tasks = window.TurnoSession.getTasksArr(activeUser);
+      var hasLocalEdits = false;
       var currentFilter = 'all';
 
       function save() {
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks)); } catch(e) {}
+        hasLocalEdits = true;
+        window.TurnoSession.saveTasksArr(tasks);
       }
+
+      // Refrescar tareas desde la nube al abrir si no hubo edición en curso
+      window.TurnoSession.pullRemote().then(function(prof) {
+        if (prof && !hasLocalEdits) {
+          tasks = window.TurnoSession.getTasksArr(activeUser);
+          render();
+        }
+      });
 
       function updateProgress() {
         var total = tasks.length;

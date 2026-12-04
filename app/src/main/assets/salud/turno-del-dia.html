@@ -354,6 +354,192 @@ body.dark .range .dur{background:rgba(255,255,255,0.08);color:#a1a1aa}
   body.dark .ubtn.danger { color: #f87171; border-color: rgba(248, 113, 113, 0.35); }
   body.dark .usetrow, body.dark .ushort { border-bottom-color: rgba(255, 255, 255, 0.08); }
   body.dark .ukeys kbd { background: rgba(255, 255, 255, 0.08); color: #a1a1aa; }
+  body.dark {
+    --paper: #111317;
+    --ink: #f4f4f5;
+    --ink-soft: #9ca3af;
+    --line: rgba(255, 255, 255, 0.1);
+    --card: #181b21;
+    --neutral: #3f4451;
+  }
+  body.dark::before { opacity: 0.08; }
+  body.dark .docpanel, body.dark .empty { background: #181b21; border-color: rgba(255, 255, 255, 0.12); color: #f4f4f5; }
+  body.dark .uinput { background: #111317; color: #f4f4f5; border-color: rgba(255, 255, 255, 0.14); }
+  body.dark .nowpill { background: #181b21; border-color: rgba(255, 255, 255, 0.14); }
+  body.dark .ubtn.primary { background: #f4f4f5; color: #18181B; border-color: #f4f4f5; }
+
+  /* Cabecera editorial de 1 sola fila */
+  [hidden] { display: none !important; }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 20px 0 4px;
+  }
+  .dayhead {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .daytitle-btn {
+    border: 0;
+    background: transparent;
+    padding: 4px 0;
+    cursor: pointer;
+    font-family: 'Fraunces', serif;
+    font-size: 21px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-align: left;
+  }
+  .daytitle-btn:active { opacity: 0.7; }
+  .back-today-chip {
+    font-family: 'Instrument Sans', system-ui, sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    background: rgba(0, 0, 0, 0.05);
+    border-radius: 999px;
+    padding: 2px 8px;
+    letter-spacing: 0;
+  }
+  body.dark .back-today-chip { background: rgba(255, 255, 255, 0.1); color: #d4d4d8; }
+  .sleep-pill {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    background: rgba(0, 0, 0, 0.04);
+    border-radius: 999px;
+    padding: 3px 9px;
+    font-variant-numeric: tabular-nums;
+  }
+  body.dark .sleep-pill { background: rgba(255, 255, 255, 0.08); }
+  .uavatar-mono {
+    width: 26px;
+    height: 26px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--card);
+    font-size: 12px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    text-transform: uppercase;
+  }
+  .umenu-userhead {
+    padding: 6px 10px 7px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    margin-bottom: 4px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  body.dark .umenu-userhead { border-bottom-color: rgba(255, 255, 255, 0.08); }
+
+  /* Pantalla de acceso / registro por username */
+  .auth-wrap {
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    position: relative;
+    z-index: 10;
+  }
+  .auth-card {
+    width: 100%;
+    max-width: 390px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 26px 22px 24px;
+    box-shadow: 0 14px 36px -18px rgba(24, 27, 32, 0.25);
+  }
+  .auth-title {
+    font-family: 'Fraunces', serif;
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin-bottom: 4px;
+  }
+  .auth-sub {
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.45;
+    margin-bottom: 18px;
+  }
+  .auth-tabs {
+    display: flex;
+    gap: 4px;
+    background: var(--paper);
+    padding: 4px;
+    border-radius: 10px;
+    margin-bottom: 18px;
+  }
+  .auth-tab {
+    flex: 1;
+    border: 0;
+    background: transparent;
+    border-radius: 7px;
+    padding: 8px 10px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+  }
+  .auth-tab.on {
+    background: var(--card);
+    color: var(--ink);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  }
+  .auth-hint {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 400;
+    color: var(--ink-soft);
+    margin-top: 5px;
+    line-height: 1.4;
+  }
+  .auth-submit {
+    width: 100%;
+    margin-top: 6px;
+    padding: 11px 14px;
+    border-radius: 10px;
+    border: 0;
+    background: var(--ink);
+    color: var(--card);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.15s;
+  }
+  .auth-submit:disabled { opacity: 0.55; cursor: default; }
+  .auth-err {
+    margin-top: 12px;
+    padding: 9px 11px;
+    border-radius: 8px;
+    background: rgba(185, 28, 28, 0.08);
+    color: #b91c1c;
+    font-size: 12.5px;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+  body.dark .auth-err { background: rgba(248, 113, 113, 0.14); color: #fca5a5; }
+  .uset-stack { padding: 12px 0; border-bottom: 1px solid rgba(0, 0, 0, 0.08); }
+  body.dark .uset-stack { border-bottom-color: rgba(255, 255, 255, 0.08); }
+  .uset-stack:last-child { border-bottom: 0; }
   @media (prefers-reduced-motion: reduce) {
     .umenu, .umenuitem, .umenuitem-2, .umenuitem-3, .umenuitem-4, .umenuitem-5, .umenuitem-6, .umenuitem-7 {
       transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important;
@@ -363,112 +549,115 @@ body.dark .range .dur{background:rgba(255,255,255,0.08);color:#a1a1aa}
 </style>
 </head>
 <body>
-<div class="uframe">
-        <div class="userwrap">
+
+<!-- Pantalla de Acceso / Registro por Username -->
+<div class="auth-wrap" id="authScreen" hidden>
+  <div class="auth-card">
+    <h1 class="auth-title">Turno</h1>
+    <p class="auth-sub">Ingresa con tu username o crea uno nuevo pegando el link de tu calendario.</p>
+
+    <div class="auth-tabs" role="tablist">
+      <button type="button" class="auth-tab on" id="tabLoginBtn" role="tab" aria-selected="true">Ingresar</button>
+      <button type="button" class="auth-tab" id="tabRegBtn" role="tab" aria-selected="false">Crear perfil</button>
+    </div>
+
+    <form id="loginForm" autocomplete="off">
+      <label class="uflabel">Username
+        <input type="text" id="loginUsername" class="uinput" placeholder="Tu username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="32" required>
+      </label>
+      <button type="submit" class="auth-submit" id="loginSubmitBtn">Entrar</button>
+    </form>
+
+    <form id="registerForm" autocomplete="off" hidden>
+      <label class="uflabel">Elige un username
+        <input type="text" id="regUsername" class="uinput" placeholder="Ej. mateo" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="32" required>
+        <span class="auth-hint">Apréndetelo: con este nombre recuperarás tu horario y tareas.</span>
+      </label>
+      <label class="uflabel">Link de tu calendario (.ics)
+        <input type="url" id="regIcsUrl" class="uinput" placeholder="https://.../ics?calendarId=..." autocapitalize="none" autocorrect="off" spellcheck="false" required>
+      </label>
+      <button type="submit" class="auth-submit" id="regSubmitBtn">Crear y cargar horario</button>
+    </form>
+
+    <div class="auth-err" id="authErr" hidden></div>
+  </div>
+</div>
+
+<!-- Vista Principal Limpia -->
+<div id="appShell" hidden>
+  <div class="wrap" style="padding-bottom:44px">
+    <div class="topbar">
+      <div class="dayhead">
+        <button type="button" class="daytitle-btn" id="dayTitleBtn" title="Toca para volver a hoy">
+          <span id="dayName">…</span>
+          <span class="back-today-chip" id="backTodayChip" hidden>↺ Hoy</span>
+        </button>
+        <span class="sleep-pill" id="sleepLive" hidden></span>
+      </div>
+
+      <div class="userwrap">
         <button type="button" tabindex="0" data-slot="dropdown-menu-trigger" data-size="default" aria-haspopup="menu" aria-controls="usermenu" id="base-ui-_r_c_" class="button-2" aria-expanded="false">
-          <img alt="" class="image" src="https://lh3.googleusercontent.com/a/ACg8ocKQyWc9JezBsyM3n2mEcekMrgLO_SrH37q4_mgsae6i11vpNSw=s96-c">
-          <span class="label-4">Juan Holguin</span>
+          <img alt="" class="image" id="userAvatarImg" src="" hidden>
+          <span class="uavatar-mono" id="userAvatarMono">U</span>
+          <span class="label-4" id="userLabel">Usuario</span>
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="tabler-icon-2" aria-hidden="true">
             <path d="M8 9l4 -4l4 4" class="uwrapper-12"></path>
             <path d="M16 15l-4 4l-4 -4" class="uwrapper-13"></path>
           </svg>
         </button>
-          <div class="umenu" id="usermenu" role="menu" aria-labelledby="base-ui-_r_c_" aria-orientation="vertical" data-slot="dropdown-menu-content" data-side="bottom" data-align="end" tabindex="-1" data-base-ui-focusable="" hidden>
-            <div role="menuitem" id="base-ui-_r_tareas_" tabindex="-1" data-slot="dropdown-menu-item" data-variant="default" class="umenuitem-8" data-act="tareas">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="utabler-icon-8" aria-hidden="true">
-                <rect x="3" y="4" width="18" height="16" rx="2"></rect>
-                <path d="M8 10h8M8 14h5"></path>
-              </svg>
-              Tareas
-            </div>
-            <div role="menuitem" id="base-ui-_r_4m_" tabindex="-1" data-slot="dropdown-menu-item" data-variant="default" class="umenuitem-8" data-act="cambios">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="utabler-icon-8" aria-hidden="true">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" class="uwrapper-9"></path>
-                <polyline points="14 2 14 8 20 8" class="uwrapper-10"></polyline>
-                <line x1="16" y1="13" x2="8" y2="13" class="uwrapper-11"></line>
-                <line x1="16" y1="17" x2="8" y2="17" class="uwrapper-11"></line>
-              </svg>
-              Cambios
-            </div>
-            <div data-orientation="horizontal" role="separator" aria-orientation="horizontal" data-slot="dropdown-menu-separator" class="useparator"></div>
-            <div role="menuitem" id="base-ui-_r_4n_" tabindex="-1" data-slot="dropdown-menu-sub-trigger" class="umenuitem-4" aria-haspopup="menu" aria-expanded="false" data-act="more">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="utabler-icon-2" aria-hidden="true">
-                <path d="M4 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" class="uwrapper-9"></path>
-                <path d="M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" class="uwrapper-10"></path>
-                <path d="M18 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" class="uwrapper-11"></path>
-              </svg>
-              Más
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="utabler-icon-4" aria-hidden="true">
-                <path d="M9 6l6 6l-6 6" class="uwrapper-16"></path>
-              </svg>
-            </div>
+        <div class="umenu" id="usermenu" role="menu" aria-labelledby="base-ui-_r_c_" aria-orientation="vertical" tabindex="-1" hidden>
+          <div class="umenu-userhead" id="menuUsernameTag">@usuario</div>
+
+          <div role="menuitem" tabindex="-1" class="umenuitem-8" data-act="add-event">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="utabler-icon-8" aria-hidden="true">
+              <path d="M12 5v14M5 12h14"></path>
+            </svg>
+            Agregar evento
           </div>
-          <div class="umenu usub" id="umoremenu" role="menu" aria-label="Más" data-side="left" data-align="start" tabindex="-1" data-base-ui-focusable="" hidden>
-            <div role="menuitem" id="base-ui-_r_4b_" tabindex="-1" data-slot="dropdown-menu-item" data-variant="default" class="umenuitem" data-act="settings">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="utabler-icon" aria-hidden="true">
-                <path d="M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065" class="uwrapper"></path>
-                <path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" class="uwrapper-2"></path>
-              </svg>
-              Ajustes
-            </div>
-            <div data-orientation="horizontal" role="separator" aria-orientation="horizontal" data-slot="dropdown-menu-separator" class="useparator"></div>
-            <div role="menuitem" id="base-ui-_r_4i_" tabindex="-1" data-slot="dropdown-menu-sub-trigger" class="umenuitem-4" aria-haspopup="menu" aria-expanded="false" data-act="theme">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="utabler-icon-3" aria-hidden="true">
-                <path d="M12 21a9 9 0 0 1 0 -18c4.97 0 9 3.582 9 8c0 1.06 -.474 2.078 -1.318 2.828c-.844 .75 -1.989 1.172 -3.182 1.172h-2.5a2 2 0 0 0 -1 3.75a1.3 1.3 0 0 1 -1 2.25" class="uwrapper-12"></path>
-                <path d="M7.5 10.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" class="uwrapper-13"></path>
-                <path d="M11.5 7.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" class="uwrapper-14"></path>
-                <path d="M15.5 10.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" class="uwrapper-15"></path>
-              </svg>
-              Tema
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="utabler-icon-4" aria-hidden="true">
-                <path d="M9 6l6 6l-6 6" class="uwrapper-16"></path>
-              </svg>
-            </div>
-            <div role="menuitem" id="base-ui-_r_4j_" tabindex="-1" data-slot="dropdown-menu-item" data-variant="default" class="umenuitem-5" data-act="shortcuts">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="utabler-icon-5" aria-hidden="true">
-                <path d="M2 8a2 2 0 0 1 2 -2h16a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-16a2 2 0 0 1 -2 -2l0 -8" class="uwrapper-17"></path>
-                <path d="M6 10l0 .01" class="uwrapper-18"></path>
-                <path d="M10 10l0 .01" class="uwrapper-19"></path>
-                <path d="M14 10l0 .01" class="uwrapper-20"></path>
-                <path d="M18 10l0 .01" class="uwrapper-21"></path>
-                <path d="M6 14l0 .01" class="uwrapper-22"></path>
-                <path d="M18 14l0 .01" class="uwrapper-23"></path>
-                <path d="M10 14l4 .01" class="uwrapper-24"></path>
-              </svg>
-              Atajos de teclado
-            </div>
-            <div data-orientation="horizontal" role="separator" aria-orientation="horizontal" data-slot="dropdown-menu-separator" class="useparator-4"></div>
-            <div role="menuitem" id="base-ui-_r_4l_" tabindex="-1" data-slot="dropdown-menu-item" data-variant="default" class="umenuitem-7" data-act="signout">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="utabler-icon-7" aria-hidden="true">
-                <path d="M14 8v-2a2 2 0 0 0 -2 -2h-7a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h7a2 2 0 0 0 2 -2v-2" class="uwrapper-31"></path>
-                <path d="M9 12h12l-3 -3" class="uwrapper-32"></path>
-                <path d="M18 15l3 -3" class="uwrapper-33"></path>
-              </svg>
-              Cerrar sesión
-            </div>
+
+          <div role="menuitem" tabindex="-1" class="umenuitem-8" data-act="tareas">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="utabler-icon-8" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+              <path d="M8 10h8M8 14h5"></path>
+            </svg>
+            Tareas
           </div>
-          <div class="umenu usub" id="usubmenu" role="menu" aria-label="Tema" data-side="left" data-align="start" tabindex="-1" data-base-ui-focusable="" hidden>
-            <div role="menuitem" tabindex="-1" class="umenuitem-2" data-theme="light"><span>Claro</span><span class="usub-check" hidden>✓</span></div>
-            <div role="menuitem" tabindex="-1" class="umenuitem-2" data-theme="dark"><span>Oscuro</span><span class="usub-check" hidden>✓</span></div>
-            <div role="menuitem" tabindex="-1" class="umenuitem-2" data-theme="system"><span>Sistema</span><span class="usub-check" hidden>✓</span></div>
+
+          <div role="menuitem" id="menuItemCambios" tabindex="-1" class="umenuitem-8" data-act="cambios" hidden>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="utabler-icon-8" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+            </svg>
+            Cambios
+          </div>
+
+          <div role="separator" aria-orientation="horizontal" class="useparator"></div>
+
+          <div role="menuitem" tabindex="-1" class="umenuitem-8" data-act="settings">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="utabler-icon-8" aria-hidden="true">
+              <path d="M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065"></path>
+              <path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"></path>
+            </svg>
+            Ajustes
+          </div>
+
+          <div role="menuitem" tabindex="-1" class="umenuitem-7" data-act="signout">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="utabler-icon-7" aria-hidden="true">
+              <path d="M14 8v-2a2 2 0 0 0 -2 -2h-7a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h7a2 2 0 0 0 2 -2v-2"></path>
+              <path d="M9 12h12l-3 -3"></path>
+              <path d="M18 15l3 -3"></path>
+            </svg>
+            Cerrar sesión
           </div>
         </div>
-</div>
-<div class="wrap">
+      </div>
+    </div>
 
-  <div class="daynav" style="margin-top:52px">
-    <button class="arrow" id="prev" aria-label="Día anterior">‹</button>
-    <div class="daylabel"><span id="dayName">…</span><span class="badge" id="todayBadge">Hoy</span></div>
-    <button class="arrow" id="next" aria-label="Día siguiente">›</button>
-    <button class="btn" id="goToday">Hoy</button>
-    <button class="btn" id="addEvt">+ Agregar</button>
-    <a class="btn" href="tasks.html" id="btnTareas" style="text-decoration:none;">Tareas</a>
+    <div class="timeline" id="timeline" hidden></div>
+    <div class="empty" id="empty"><b id="emptyTitle">Sin turno</b><span id="emptyMsg"></span></div>
   </div>
-  <p class="daylabel" id="sleepLive" hidden></p>
-
-  <div class="timeline" id="timeline" hidden></div>
-  <div class="empty" id="empty"><b id="emptyTitle">Sin turno</b><span id="emptyMsg"></span></div>
-
 </div>
 
 <div class="docback" id="umodalback" hidden>
@@ -481,6 +670,8 @@ body.dark .range .dur{background:rgba(255,255,255,0.08);color:#a1a1aa}
     </div>
     <div id="umodalbody"></div>
   </div>
+</div>
+<script src="turno-session.js"></script>
 <script>
 /* ================= CONFIG ================= */
 const ICS_URL='https://apps.mypurecloud.com/platform/api/v2/workforcemanagement/calendar/data/ics?calendarId=17UzhvGFsCxnoMifXtu4W8o6qtHAC7grc0wu6Dmp_aI';
@@ -543,9 +734,11 @@ const EMBEDDED=[
 const $=id=>document.getElementById(id);
 const pad2=n=>String(n).padStart(2,'0');
 
-function icsTs(s){ /* 20260827T100000Z -> epoch ms */
-  const m=/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})Z$/.exec(s);
-  return m?Date.UTC(+m[1],+m[2]-1,+m[3],+m[4],+m[5],+m[6]):null;
+function icsTs(s){ /* 20260827T100000Z o hora local -> epoch ms */
+  const m=/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})(Z?)$/.exec(String(s||'').trim());
+  if(!m)return null;
+  const ms=Date.UTC(+m[1],+m[2]-1,+m[3],+m[4],+m[5],+m[6]);
+  return m[7]==='Z'?ms:(ms-OFF_MS);
 }
 const bog=ms=>new Date(ms+OFF_MS); /* Date "desplazado": sus campos UTC muestran hora Bogotá */
 const fmtHM=ms=>{const d=bog(ms);return pad2(d.getUTCHours())+':'+pad2(d.getUTCMinutes())};
@@ -555,6 +748,19 @@ const fmtDur=min=>{const h=Math.floor(min/60),m=min%60;return(h?h+' h':'')+(h&&m
 const fmtKey=key=>{
   const s=new Intl.DateTimeFormat('es-CO',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'}).format(new Date(keyToMs(key)));
   return s.charAt(0).toUpperCase()+s.slice(1);
+};
+const SHORT_WD=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+const SHORT_MO=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const fmtShortKey=key=>{
+  const dt=new Date(keyToMs(key));
+  const dNum=dt.getUTCDate();
+  const mo=SHORT_MO[dt.getUTCMonth()];
+  const wd=SHORT_WD[dt.getUTCDay()];
+  const nowMs=Date.now();
+  if(key===dayKey(nowMs))return `Hoy · ${dNum} ${mo}`;
+  if(key===dayKey(nowMs+DAY_MS))return `Mañana · ${dNum} ${mo}`;
+  if(key===dayKey(nowMs-DAY_MS))return `Ayer · ${dNum} ${mo}`;
+  return `${wd} · ${dNum} ${mo}`;
 };
 
 // now, start, end son objetos Date. 0 = inicio, 1 = final.
@@ -586,7 +792,8 @@ function parseICS(text){
 }
 
 /* ================= ESTADO ================= */
-let byDay=new Map(), selected=dayKey(Date.now()), source='', showPastEvents=false;
+let activeUser=null;
+let byDay=new Map(), selected=dayKey(Date.now()), isSyncingICS=false, showPastEvents=false;
 
 function indexEvents(events){
   byDay=new Map();
@@ -598,13 +805,13 @@ function indexEvents(events){
   for(const arr of byDay.values())arr.sort((a,b)=>a.start-b.start);
 }
 
-/* ================= EVENTOS PERSONALES ================= */
-const PKEY='turno-personal';
+/* ================= EVENTOS PERSONALES (AISLADOS POR USUARIO) ================= */
 let personalByDay=new Map();
 function loadPersonal(){
   personalByDay=new Map();
+  if(!activeUser||!window.TurnoSession)return;
   try{
-    const raw=JSON.parse(localStorage.getItem(PKEY)||'{}');
+    const raw=window.TurnoSession.getPersonalObj(activeUser);
     for(const k of Object.keys(raw)){
       if(!/^\d{4}-\d{2}-\d{2}$/.test(k)||!Array.isArray(raw[k]))continue;
       const arr=raw[k].filter(e=>e&&typeof e.start==='number'&&typeof e.end==='number'&&typeof e.name==='string')
@@ -614,13 +821,13 @@ function loadPersonal(){
   }catch(err){}
 }
 function savePersonal(){
+  if(!activeUser||!window.TurnoSession)return;
   const o={};
   for(const [k,arr] of personalByDay)o[k]=arr;
-  try{localStorage.setItem(PKEY,JSON.stringify(o))}catch(err){}
+  window.TurnoSession.savePersonalObj(o);
 }
 const wallToMs=(key,hm)=>{const[y,m,d]=key.split('-').map(Number);const[H,M]=hm.split(':').map(Number);return Date.UTC(y,m-1,d,H,M)-OFF_MS};
 const escapeHtml=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-loadPersonal();
 
 function addEvtBody(){
   return '<div class="ubody">'+
@@ -661,7 +868,6 @@ function wireAddEvt(root){
   root.querySelector('#uad-save').addEventListener('click',save);
   root.addEventListener('keydown',(e)=>{if(e.key==='Enter'&&e.target.tagName!=='BUTTON'){e.preventDefault();save()}});
 }
-$('addEvt').addEventListener('click',()=>openUmodal('Agregar evento',addEvtBody(),wireAddEvt));
 $('timeline').addEventListener('click',(e)=>{
   const b=e.target.closest('[data-pdel]');
   if(!b)return;
@@ -672,11 +878,17 @@ $('timeline').addEventListener('click',(e)=>{
   render();
 });
 
-/* ================= SISTEMA (eventos derivados) ================= */
+/* ================= SISTEMA (eventos derivados solo si el perfil lo tiene activo) ================= */
 const WAKE_LEAD_MS=(3*60+20)*60000, SLEEP_MS=8*3600000, COCINA_GAP_MS=35*60000, COCINA_MS=30*60000;
 let derivedByDay=new Map();
+function isDerivedEnabled(){
+  if(!activeUser||!window.TurnoSession)return false;
+  const prof=window.TurnoSession.getProfile(activeUser);
+  return !!(prof&&prof.config&&prof.config.derivedRoutine);
+}
 function buildDerived(){
   derivedByDay=new Map();
+  if(!isDerivedEnabled())return;
   for(const arr of byDay.values()){
     const anchor=arr.find(e=>e.summary==='En la cola');
     if(!anchor)continue;
@@ -698,15 +910,14 @@ function buildDerived(){
 }
 
 /* ================= SUEÑO EN CURSO ================= */
-// ms epoch. Devuelve el evento Dormir vivo a nowMs, o null.
 function findLiveSleep(nowMs){
+  if(!isDerivedEnabled())return null;
   for(const arr of derivedByDay.values()){
     const d=arr.find(e=>e.summary==='Dormir'&&e.start<=nowMs&&nowMs<e.end);
     if(d)return d;
   }
   return null;
 }
-// Texto puro: solo el valor restante = despertar − ahora (== total − transcurrido).
 function sleepLiveText(nowMs,sleepStart,wakeMs){
   if(!(sleepStart<=nowMs&&nowMs<wakeMs))return '';
   return fmtDur(Math.ceil((wakeMs-nowMs)/60000));
@@ -715,7 +926,7 @@ function paintSleepLive(){
   const el=document.getElementById('sleepLive');
   if(!el)return;
   let txt='';
-  if(selected===dayKey(Date.now())){
+  if(activeUser&&selected===dayKey(Date.now())){
     const d=findLiveSleep(Date.now());
     if(d){
       txt=sleepLiveText(Date.now(),d.start,d.end);
@@ -727,7 +938,6 @@ function paintSleepLive(){
 }
 
 /* ================= LÍNEA DE AHORA ================= */
-// nowMs/startMs/endMs en epoch ms. Devuelve px desde el top del contenedor.
 function getNowTop(nowMs, startMs, endMs, containerHeight) {
   return getEventProgress(new Date(nowMs), new Date(startMs), new Date(endMs)) * containerHeight;
 }
@@ -736,7 +946,7 @@ function placeNowLine(){
   paintSleepLive();
   let line=document.getElementById('nowline');
   const tl=$('timeline');
-  if(tl.hidden||selected!==dayKey(Date.now())){if(line)line.hidden=true;return}
+  if(!activeUser||tl.hidden||selected!==dayKey(Date.now())){if(line)line.hidden=true;return}
   const now=Date.now();
   if(!showPastEvents){
     const firstBlk=tl.querySelector('.blk');
@@ -760,7 +970,6 @@ function placeNowLine(){
     const s=+b.dataset.start,e=+b.dataset.end;
     if(e>now){
       if(s<=now){
-        // Dentro del evento: calcular posición proporcional dentro del bloque
         const pad=12;
         const span=Math.max(b.offsetHeight-2*pad, 12);
         const p=getEventProgress(new Date(now),new Date(s),new Date(e));
@@ -804,8 +1013,10 @@ const gapName=mins=>fmtDur(mins)+' · libre';
 
 /* ================= RENDER ================= */
 function render(){
-  $('dayName').textContent=fmtKey(selected);
-  $('todayBadge').classList.toggle('on',selected===dayKey(Date.now()));
+  if(!activeUser)return;
+  const isToday=selected===dayKey(Date.now());
+  $('dayName').textContent=fmtShortKey(selected);
+  $('backTodayChip').hidden=isToday;
 
   const events=byDay.get(selected)||[];
   const personal=(personalByDay.get(selected)||[]).map(p=>({start:p.start,end:p.end,summary:p.name,personal:true,id:p.id}));
@@ -816,10 +1027,15 @@ function render(){
   if(!hasQueue&&!personal.length&&!derived.length){
     tl.hidden=true;
     empty.classList.add('on');
-    $('emptyTitle').textContent='Sin turno';
-    $('emptyMsg').textContent=events.length
-      ?'Este día no tiene eventos de cola.'
-      :'No hay eventos registrados para este día.';
+    if(isSyncingICS&&byDay.size===0){
+      $('emptyTitle').textContent='Sincronizando…';
+      $('emptyMsg').textContent='Descargando tu calendario de turnos.';
+    }else{
+      $('emptyTitle').textContent='Sin turno';
+      $('emptyMsg').textContent=events.length
+        ?'Este día no tiene eventos de cola.'
+        :'No hay eventos registrados para este día.';
+    }
     placeNowLine();
     return;
   }
@@ -840,7 +1056,6 @@ function render(){
   }
 
   const now=Date.now();
-  const isToday=selected===dayKey(now);
   const pastCount=isToday?rows.filter(b=>b.end<=now).length:0;
   const visibleRows=(isToday&&!showPastEvents)?rows.filter(b=>b.end>now):rows;
 
@@ -892,384 +1107,429 @@ function render(){
   placeNowLine();
 }
 
-/* ================= NAVEGACIÓN DE DÍA ================= */
+/* ================= NAVEGACIÓN DE DÍA (SWIPE + TÍTULO TÁCTIL) ================= */
 function shift(d){
+  if(!activeUser)return;
   showPastEvents=false;
   const ms=keyToMs(selected)+d*DAY_MS;
   const dt=new Date(ms);
   selected=dt.getUTCFullYear()+'-'+pad2(dt.getUTCMonth()+1)+'-'+pad2(dt.getUTCDate());
   render();
 }
-$('prev').addEventListener('click',()=>shift(-1));
-$('next').addEventListener('click',()=>shift(1));
-$('goToday').addEventListener('click',()=>{showPastEvents=false;selected=dayKey(Date.now());render()});
+$('dayTitleBtn').addEventListener('click',()=>{
+  if(selected!==dayKey(Date.now())){
+    showPastEvents=false;
+    selected=dayKey(Date.now());
+    render();
+  }
+});
 document.addEventListener('keydown',e=>{
-  if(e.target.closest&&e.target.closest('#usermenu,#umoremenu,#usubmenu,#umodalback'))return;
+  if(!activeUser)return;
+  if(e.target.closest&&e.target.closest('#usermenu,#umodalback,input,textarea'))return;
   if(e.key==='ArrowLeft')shift(-1);
   else if(e.key==='ArrowRight')shift(1);
 });
 
-/* ================= SWIPE PARA CAMBIAR DE DÍA (táctil) ================= */
 (function(){
   let x0=null,y0=null;
   document.addEventListener('touchstart',e=>{
-    if(!e.touches[0])return;
-    if(!umodalback.hidden||e.target.closest('input,textarea')){x0=null;y0=null;return}
+    if(!activeUser||!e.touches[0])return;
+    if(!$('umodalback').hidden||!$('authScreen').hidden||e.target.closest('input,textarea,#usermenu')){x0=null;y0=null;return}
     x0=e.touches[0].clientX;y0=e.touches[0].clientY;
   },{passive:true});
   document.addEventListener('touchend',e=>{
-    if(x0==null||!e.changedTouches[0])return;
+    if(!activeUser||x0==null||!e.changedTouches[0])return;
     const dx=e.changedTouches[0].clientX-x0, dy=e.changedTouches[0].clientY-y0;
-    if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*2)shift(dx<0?1:-1);
+    if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.6)shift(dx<0?1:-1);
     x0=null;y0=null;
   },{passive:true});
 })();
 
-/* ================= CARGA DE DATOS ================= */
-const ICS_CACHE_KEY='turno-ics-cache';
-function saveICSCache(text){
-  try{localStorage.setItem(ICS_CACHE_KEY,JSON.stringify({t:Date.now(),ics:String(text)}));}catch(err){}
-}
-function readICSCache(){
-  try{
-    const o=JSON.parse(localStorage.getItem(ICS_CACHE_KEY)||'null');
-    return o&&typeof o.ics==='string'&&o.ics?o.ics:null;
-  }catch(err){return null}
-}
-async function loadData(forceLive){
-  const forceEmbed=!forceLive&&new URLSearchParams(location.search).has('embed');
-  if(!forceEmbed){
-    try{
-      const ctrl=new AbortController();
-      const timer=setTimeout(()=>ctrl.abort(),8000);
-      const res=await fetch(ICS_URL,{signal:ctrl.signal});
-      clearTimeout(timer);
-      if(!res.ok)throw new Error('HTTP '+res.status);
-      const raw=await res.text();
-      const events=parseICS(raw);
-      if(!events.length)throw new Error('ICS vacío');
-      saveICSCache(raw);
-      indexEvents(events);buildDerived();render();return;
-    }catch(err){console.warn('ICS en vivo no disponible:',err)}
-    try{
-      const cached=readICSCache();
-      const events=cached?parseICS(cached):[];
-      if(events.length){indexEvents(events);buildDerived();render();return}
-    }catch(err){console.warn('Caché ICS inválido:',err)}
+/* ================= CARGA DE DATOS POR PERFIL ================= */
+async function loadData(forceLive, preloadedRawIcs){
+  if(!activeUser||!window.TurnoSession)return;
+  const reqUser=activeUser;
+
+  if(preloadedRawIcs){
+    const evs=parseICS(preloadedRawIcs);
+    if(evs.length){
+      window.TurnoSession.saveICSCache(preloadedRawIcs,reqUser);
+      indexEvents(evs);buildDerived();render();
+      return;
+    }
   }
-  indexEvents(EMBEDDED);
-  buildDerived();
-  if(!byDay.has(selected)&&!personalByDay.has(selected)&&!derivedByDay.has(selected))selected=dayKey(Date.now());
+
+  // 1. Renderizado instantáneo desde caché local del usuario (0 ms)
+  let hadCache=false;
+  if(!forceLive){
+    try{
+      const cached=window.TurnoSession.getICSCache(reqUser);
+      const events=cached?parseICS(cached):[];
+      if(events.length){
+        hadCache=true;
+        indexEvents(events);buildDerived();render();
+      }
+    }catch(err){}
+  }
+
+  // 2. Sincronización en vivo desde el link ICS del perfil activo
+  const prof=window.TurnoSession.getProfile(reqUser);
+  const userIcsUrl=(prof&&prof.ics_url)?prof.ics_url:(reqUser==='jholguin'?ICS_URL:'');
+
+  if(userIcsUrl){
+    if(!hadCache){isSyncingICS=true;render();}
+    const res=await window.TurnoSession.fetchCalendarICS(userIcsUrl);
+    isSyncingICS=false;
+    if(reqUser!==activeUser)return;
+    if(res.ok&&res.raw){
+      const events=parseICS(res.raw);
+      if(events.length){
+        window.TurnoSession.saveICSCache(res.raw,reqUser);
+        indexEvents(events);buildDerived();render();
+        return;
+      }
+    }
+    if(hadCache){render();return;}
+  }
+
+  // 3. Respaldo embebido EXCLUSIVO para jholguin (nunca para amigos)
+  if(reqUser==='jholguin'){
+    indexEvents(EMBEDDED);
+    buildDerived();
+  }else{
+    byDay=new Map();
+    derivedByDay=new Map();
+  }
   render();
 }
-loadData(false);
-  /* ---------- tema ---------- */
-  let themeMode = 'light';
-  try { themeMode = localStorage.getItem('cambios-theme') || 'light'; } catch (e) {}
-  if (themeMode !== 'light' && themeMode !== 'dark' && themeMode !== 'system') themeMode = 'light';
-  const sysDark = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
-  function paintThemeChecks() {
-    document.querySelectorAll('#usubmenu [data-theme]').forEach((it) => {
-      it.querySelector('.usub-check').hidden = it.dataset.theme !== themeMode;
-    });
-    document.querySelectorAll('#umodalbody .uradio').forEach((b) => {
-      b.classList.toggle('on', b.dataset.theme === themeMode);
-    });
-  }
-  function applyTheme() {
-    const dark = themeMode === 'dark' || (themeMode === 'system' && sysDark && sysDark.matches);
-    document.body.classList.toggle('dark', !!dark);
-    paintThemeChecks();
-  }
-  function setTheme(m) {
-    themeMode = m;
-    try { localStorage.setItem('cambios-theme', m); } catch (e) {}
-    applyTheme();
-  }
-  if (sysDark && sysDark.addEventListener) {
-    sysDark.addEventListener('change', () => { if (themeMode === 'system') applyTheme(); });
-  }
+
+/* ================= TEMA ================= */
+let themeMode = window.TurnoSession ? window.TurnoSession.getTheme(null) : 'light';
+const sysDark = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+function paintThemeChecks() {
+  document.querySelectorAll('#umodalbody .uradio').forEach((b) => {
+    b.classList.toggle('on', b.dataset.theme === themeMode);
+  });
+}
+function applyTheme() {
+  const dark = themeMode === 'dark' || (themeMode === 'system' && sysDark && sysDark.matches);
+  document.body.classList.toggle('dark', !!dark);
+  paintThemeChecks();
+}
+function setTheme(m) {
+  themeMode = m;
+  if (window.TurnoSession) window.TurnoSession.saveTheme(m);
   applyTheme();
+}
+if (sysDark && sysDark.addEventListener) {
+  sysDark.addEventListener('change', () => { if (themeMode === 'system') applyTheme(); });
+}
+applyTheme();
 
-  /* ---------- ventana genérica ---------- */
-  const umodalBack = document.getElementById('umodalback');
-  const umodalClose = document.getElementById('umodalclose');
-  let umodalReturn = null;
-  function openUmodal(title, bodyHTML, wire) {
-    document.getElementById('umodaltitle').textContent = title;
-    document.getElementById('umodalbody').innerHTML = bodyHTML;
-    umodalReturn = document.activeElement;
-    umodalBack.hidden = false;
-    document.body.style.overflow = 'hidden';
-    if (wire) wire(document.getElementById('umodalbody'));
-    umodalClose.focus();
-  }
-  function closeUmodal() {
-    umodalBack.hidden = true;
-    document.body.style.overflow = '';
-    if (umodalReturn && document.contains(umodalReturn)) umodalReturn.focus();
-  }
-  umodalClose.addEventListener('click', closeUmodal);
-  umodalBack.addEventListener('click', (e) => { if (e.target === umodalBack) closeUmodal(); });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !umodalBack.hidden) closeUmodal();
+/* ================= VENTANA MODAL ================= */
+const umodalBack = document.getElementById('umodalback');
+const umodalClose = document.getElementById('umodalclose');
+let umodalReturn = null;
+function openUmodal(title, bodyHTML, wire) {
+  document.getElementById('umodaltitle').textContent = title;
+  document.getElementById('umodalbody').innerHTML = bodyHTML;
+  umodalReturn = document.activeElement;
+  umodalBack.hidden = false;
+  document.body.style.overflow = 'hidden';
+  if (wire) wire(document.getElementById('umodalbody'));
+  umodalClose.focus();
+}
+function closeUmodal() {
+  umodalBack.hidden = true;
+  document.body.style.overflow = '';
+  if (umodalReturn && document.contains(umodalReturn)) umodalReturn.focus();
+}
+umodalClose.addEventListener('click', closeUmodal);
+umodalBack.addEventListener('click', (e) => { if (e.target === umodalBack) closeUmodal(); });
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && !umodalBack.hidden) closeUmodal();
+});
+function trapTab(e, container) {
+  if (e.key !== 'Tab') return;
+  const f = Array.from(container.querySelectorAll('button, input, [tabindex="0"]')).filter((el) => !el.disabled && el.offsetParent !== null);
+  if (!f.length) return;
+  const first = f[0], last = f[f.length - 1];
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+}
+umodalBack.addEventListener('keydown', (e) => trapTab(e, umodalBack));
+
+function settingsBody() {
+  const prof = activeUser ? window.TurnoSession.getProfile(activeUser) : null;
+  const curIcs = (prof && prof.ics_url) ? prof.ics_url : '';
+  return '<div class="ubody">' +
+    '<div class="usetrow"><span class="doclabel">Perfil activo</span><span style="font-weight:600">@' + escapeHtml(activeUser || '') + '</span></div>' +
+    '<div class="usetrow"><span class="doclabel">Tema</span><span class="uradios">' +
+    '<button type="button" class="uradio" data-theme="light">Claro</button>' +
+    '<button type="button" class="uradio" data-theme="dark">Oscuro</button>' +
+    '<button type="button" class="uradio" data-theme="system">Sistema</button>' +
+    '</span></div>' +
+    '<div class="uset-stack">' +
+    '<label class="uflabel" style="margin-bottom:8px">Link del calendario (.ics)' +
+    '<input type="url" id="uset-ics" class="uinput" value="' + escapeHtml(curIcs) + '" placeholder="https://.../ics?calendarId=..." autocapitalize="none" autocorrect="off" spellcheck="false">' +
+    '</label>' +
+    '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px">' +
+    '<span id="uset-ics-msg" style="font-size:12px;color:var(--ink-soft)"></span>' +
+    '<button type="button" class="ubtn primary" id="uset-save-ics">Guardar y actualizar</button>' +
+    '</div>' +
+    '</div>' +
+    '</div>';
+}
+function wireSettings(root) {
+  paintThemeChecks();
+  root.querySelectorAll('.uradio').forEach((b) => {
+    b.addEventListener('click', () => setTheme(b.dataset.theme));
   });
-  function trapTab(e, container) {
-    if (e.key !== 'Tab') return;
-    const f = Array.from(container.querySelectorAll('button, input, [tabindex="0"]')).filter((el) => !el.disabled && el.offsetParent !== null);
-    if (!f.length) return;
-    const first = f[0], last = f[f.length - 1];
-    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-  }
-  umodalBack.addEventListener('keydown', (e) => trapTab(e, umodalBack));
+  const icsInp = root.querySelector('#uset-ics');
+  const saveBtn = root.querySelector('#uset-save-ics');
+  const msg = root.querySelector('#uset-ics-msg');
+  saveBtn.addEventListener('click', async () => {
+    const urlVal = icsInp.value.trim();
+    if (!urlVal) { msg.style.color = '#b91c1c'; msg.textContent = 'Pega un link válido.'; return; }
+    saveBtn.disabled = true;
+    saveBtn.textContent = 'Verificando…';
+    msg.style.color = 'var(--ink-soft)';
+    msg.textContent = '';
+    const res = await window.TurnoSession.updateCalendarLink(urlVal);
+    saveBtn.disabled = false;
+    saveBtn.textContent = 'Guardar y actualizar';
+    if (!res.ok) {
+      msg.style.color = '#b91c1c';
+      msg.textContent = res.error;
+      return;
+    }
+    msg.style.color = '#15803d';
+    msg.textContent = '¡Calendario actualizado!';
+    await loadData(true, res.rawIcs);
+  });
+}
 
-  function settingsBody() {
-    return '<div class="ubody">' +
-      '<div class="usetrow"><span class="doclabel">Tema</span><span class="uradios">' +
-      '<button type="button" class="uradio" data-theme="light">Claro</button>' +
-      '<button type="button" class="uradio" data-theme="dark">Oscuro</button>' +
-      '<button type="button" class="uradio" data-theme="system">Sistema</button>' +
-      '</span></div>' +
-      '<div class="usetrow"><span class="doclabel">Compartir</span><span class="uradios">' +
-      '<button type="button" class="ubtn" id="uset-copy">Copiar enlace</button>' +
-      '<button type="button" class="ubtn" id="uset-print">Imprimir</button>' +
-      '</span></div>' +
-      '<div class="usetrow"><span class="doclabel">Datos locales</span><span class="uradios">' +
-      '<button type="button" class="ubtn" id="uset-groups">Restablecer grupos</button>' +
-      '<button type="button" class="ubtn danger" id="uset-all">Restablecer todo</button>' +
-      '</span></div>' +
-      '</div>';
-  }
-  function wireSettings(root) {
-    paintThemeChecks();
-    root.querySelectorAll('.uradio').forEach((b) => {
-      b.addEventListener('click', () => setTheme(b.dataset.theme));
-    });
-    root.querySelector('#uset-copy').addEventListener('click', async (e) => {
-      const btn = e.currentTarget;
-      try { await navigator.clipboard.writeText(location.href); btn.textContent = '¡Enlace copiado!'; }
-      catch (err) { btn.textContent = 'No se pudo copiar'; }
-      setTimeout(() => { btn.textContent = 'Copiar enlace'; }, 1500);
-    });
-    root.querySelector('#uset-print').addEventListener('click', () => { closeUmodal(); window.print(); });
-    root.querySelector('#uset-groups').addEventListener('click', (e) => {
-      try { localStorage.removeItem('cambios-groups'); } catch (err) {}
-      e.currentTarget.textContent = '¡Grupos restablecidos!';
-      setTimeout(() => { const b = document.querySelector('#uset-groups'); if (b) b.textContent = 'Restablecer grupos'; }, 1500);
-    });
-    root.querySelector('#uset-all').addEventListener('click', () => {
-      try { localStorage.removeItem('cambios-groups'); localStorage.removeItem('cambios-theme'); } catch (err) {}
-      location.reload();
-    });
-  }
-  function shortcutsBody() {
-    const rows = [
-      ['⌘ / Ctrl + F', 'Ir al buscador'],
-      ['↑ / ↓', 'Moverse en los menús'],
-      ['→', 'Abrir el submenú (Más, Tema)'],
-      ['←', 'Volver al menú anterior'],
-      ['Enter', 'Abrir la fila / activar la opción'],
-      ['Esc', 'Cerrar menú o ventana'],
-      ['Tab', 'Cerrar menú y seguir']
-    ];
-    return '<div class="ubody">' + rows.map((r) => {
-      return '<div class="ushort"><span>' + r[1] + '</span><span class="ukeys"><kbd>' + r[0] + '</kbd></span></div>';
-    }).join('') + '</div>';
-  }
-  function signoutBody() {
-    return '<div class="ubody">' +
-      '<p>No hay sesión abierta: todo vive en este navegador. Salir significa borrar tus preferencias locales (tema y grupos) y recargar limpio.</p>' +
-      '<div class="ubtn-row">' +
-      '<button type="button" class="ubtn" id="uso-cancel">Cancelar</button>' +
-      '<button type="button" class="ubtn danger" id="uso-go">Borrar y salir</button>' +
-      '</div>' +
-      '</div>';
-  }
-  function runUserAction(act) {
-    if (act === 'tareas') location.href = 'tasks.html';
-    else if (act === 'cambios') location.href = '../cambios.html';
-    else if (act === 'settings') openUmodal('Ajustes', settingsBody(), wireSettings);
-    else if (act === 'shortcuts') openUmodal('Atajos de teclado', shortcutsBody(), null);
-    else if (act === 'signout') {
-      openUmodal('Cerrar sesión', signoutBody(), (root) => {
-        root.querySelector('#uso-cancel').addEventListener('click', closeUmodal);
-        root.querySelector('#uso-go').addEventListener('click', () => {
-          try { localStorage.removeItem('cambios-groups'); localStorage.removeItem('cambios-theme'); } catch (err) {}
-          location.reload();
-        });
+function signoutBody() {
+  return '<div class="ubody">' +
+    '<p>Saldrás de <b>@' + escapeHtml(activeUser || '') + '</b> en este dispositivo. Tu horario, eventos y tareas quedan guardados bajo tu username para cuando vuelvas a entrar.</p>' +
+    '<div class="ubtn-row">' +
+    '<button type="button" class="ubtn" id="uso-cancel">Cancelar</button>' +
+    '<button type="button" class="ubtn danger" id="uso-go">Cerrar sesión</button>' +
+    '</div>' +
+    '</div>';
+}
+
+function runUserAction(act) {
+  if (act === 'add-event') openUmodal('Agregar evento', addEvtBody(), wireAddEvt);
+  else if (act === 'tareas') location.href = 'tasks.html';
+  else if (act === 'cambios') location.href = '../cambios.html';
+  else if (act === 'settings') openUmodal('Ajustes', settingsBody(), wireSettings);
+  else if (act === 'signout') {
+    openUmodal('Cerrar sesión', signoutBody(), (root) => {
+      root.querySelector('#uso-cancel').addEventListener('click', closeUmodal);
+      root.querySelector('#uso-go').addEventListener('click', () => {
+        closeUmodal();
+        performLogout();
       });
-    }
+    });
+  }
+}
+
+/* ================= MENÚ DE PERFIL ================= */
+const userBtn = document.getElementById('base-ui-_r_c_');
+const userMenu = document.getElementById('usermenu');
+function uItems() {
+  return Array.from(userMenu.querySelectorAll('[role="menuitem"]')).filter((el) => !el.hidden && el.offsetParent !== null);
+}
+function setUserMenu(open, focusFirst) {
+  userMenu.hidden = !open;
+  if (open) userMenu.setAttribute('data-open', '');
+  else userMenu.removeAttribute('data-open');
+  userBtn.setAttribute('aria-expanded', String(open));
+  if (open && focusFirst) {
+    const items = uItems();
+    if (items[0]) items[0].focus();
+  }
+  if (!open && userMenu.contains(document.activeElement)) userBtn.focus();
+}
+function closeUserAll() { setUserMenu(false); }
+
+userBtn.addEventListener('click', (e) => { e.stopPropagation(); setUserMenu(userMenu.hidden, true); });
+userBtn.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowDown' && userMenu.hidden) { e.preventDefault(); setUserMenu(true, true); }
+});
+document.addEventListener('click', (e) => {
+  if (!userMenu.hidden && !e.target.closest('.userwrap')) closeUserAll();
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && !userMenu.hidden) { closeUserAll(); userBtn.focus(); }
+});
+userMenu.addEventListener('keydown', (e) => {
+  const items = uItems();
+  const i = items.indexOf(document.activeElement);
+  if (e.key === 'ArrowDown') { e.preventDefault(); (items[i + 1] || items[0]).focus(); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); (items[i - 1] || items[items.length - 1]).focus(); }
+  else if (e.key === 'Home') { e.preventDefault(); if (items[0]) items[0].focus(); }
+  else if (e.key === 'End') { e.preventDefault(); if (items.length) items[items.length - 1].focus(); }
+  else if (e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault();
+    const t = document.activeElement;
+    if (t && t.dataset.act) { closeUserAll(); runUserAction(t.dataset.act); }
+  }
+  else if (e.key === 'Tab') { closeUserAll(); }
+});
+userMenu.addEventListener('click', (e) => {
+  const t = e.target.closest('[role="menuitem"]');
+  if (t && t.dataset.act) { closeUserAll(); runUserAction(t.dataset.act); }
+});
+
+/* ================= IDENTIDAD Y FLUJO DE ACCESO (USERNAME) ================= */
+function applyProfileIdentity() {
+  if (!activeUser) return;
+  const prof = window.TurnoSession.getProfile(activeUser);
+  const cfg = (prof && prof.config) || {};
+  const displayName = cfg.displayName || activeUser;
+  $('menuUsernameTag').textContent = '@' + activeUser;
+  $('userLabel').textContent = displayName;
+
+  const img = $('userAvatarImg');
+  const mono = $('userAvatarMono');
+  if (cfg.avatarUrl) {
+    img.src = cfg.avatarUrl;
+    img.hidden = false;
+    mono.hidden = true;
+  } else {
+    img.removeAttribute('src');
+    img.hidden = true;
+    mono.textContent = activeUser.charAt(0).toUpperCase();
+    mono.hidden = false;
   }
 
-  /* ---------- menú usuario ---------- */
-  const userBtn = document.getElementById('base-ui-_r_c_');
-  const userMenu = document.getElementById('usermenu');
-  const moreMenu = document.getElementById('umoremenu');
-  const subMenu = document.getElementById('usubmenu');
-  const moreTrig = document.querySelector('#usermenu [data-act="more"]');
-  const themeTrig = document.querySelector('#umoremenu [data-act="theme"]');
-  function uItems() {
-    return Array.from(userMenu.querySelectorAll('[role="menuitem"]')).filter((el) => el.offsetParent !== null);
+  // "Cambios" visible únicamente para el propietario (jholguin)
+  const cambiosItem = $('menuItemCambios');
+  if (cambiosItem) cambiosItem.hidden = !cfg.isOwner;
+}
+
+function enterAppWithUser(username, preloadedRawIcs) {
+  activeUser = username;
+  selected = dayKey(Date.now());
+  showPastEvents = false;
+  byDay = new Map();
+  derivedByDay = new Map();
+
+  themeMode = window.TurnoSession.getTheme(activeUser);
+  applyTheme();
+  applyProfileIdentity();
+  loadPersonal();
+
+  $('authScreen').hidden = true;
+  $('appShell').hidden = false;
+
+  loadData(false, preloadedRawIcs);
+
+  // Sincronización silenciosa en segundo plano con la nube
+  if (!preloadedRawIcs) {
+    window.TurnoSession.pullRemote().then((remoteProf) => {
+      if (!remoteProf || activeUser !== username) return;
+      themeMode = window.TurnoSession.getTheme(activeUser);
+      applyTheme();
+      applyProfileIdentity();
+      loadPersonal();
+      render();
+    });
   }
-  function mItems() {
-    return Array.from(moreMenu.querySelectorAll('[role="menuitem"]')).filter((el) => el.offsetParent !== null);
+}
+
+function performLogout() {
+  window.TurnoSession.logout();
+  activeUser = null;
+  byDay = new Map();
+  personalByDay = new Map();
+  derivedByDay = new Map();
+  $('timeline').innerHTML = '';
+  $('timeline').hidden = true;
+  $('appShell').hidden = true;
+  $('authScreen').hidden = false;
+  $('authErr').hidden = true;
+  $('loginUsername').value = '';
+  $('loginUsername').focus();
+}
+
+(function wireAuthScreen() {
+  const tabLogin = $('tabLoginBtn');
+  const tabReg = $('tabRegBtn');
+  const loginForm = $('loginForm');
+  const regForm = $('registerForm');
+  const authErr = $('authErr');
+
+  function showErr(msg) {
+    if (!msg) { authErr.hidden = true; authErr.textContent = ''; return; }
+    authErr.textContent = msg;
+    authErr.hidden = false;
   }
-  function subItems() { return Array.from(subMenu.querySelectorAll('[role="menuitem"]')); }
-  function setUserMenu(open, focusFirst) {
-    closeMore();
-    userMenu.hidden = !open;
-    if (open) userMenu.setAttribute('data-open', '');
-    else userMenu.removeAttribute('data-open');
-    userBtn.setAttribute('aria-expanded', String(open));
-    if (open && focusFirst) {
-      const items = uItems();
-      if (items[0]) items[0].focus();
+
+  function switchTab(mode) {
+    const isLogin = mode === 'login';
+    tabLogin.classList.toggle('on', isLogin);
+    tabLogin.setAttribute('aria-selected', String(isLogin));
+    tabReg.classList.toggle('on', !isLogin);
+    tabReg.setAttribute('aria-selected', String(!isLogin));
+    loginForm.hidden = !isLogin;
+    regForm.hidden = isLogin;
+    showErr('');
+    if (isLogin) $('loginUsername').focus();
+    else $('regUsername').focus();
+  }
+
+  tabLogin.addEventListener('click', () => switchTab('login'));
+  tabReg.addEventListener('click', () => switchTab('register'));
+
+  loginForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    showErr('');
+    const btn = $('loginSubmitBtn');
+    const uVal = $('loginUsername').value;
+    btn.disabled = true;
+    btn.textContent = 'Entrando…';
+    const res = await window.TurnoSession.loginUsername(uVal);
+    btn.disabled = false;
+    btn.textContent = 'Entrar';
+    if (!res.ok) {
+      showErr(res.error);
+      return;
     }
-    if (!open && userMenu.contains(document.activeElement)) userBtn.focus();
-  }
-  function placeLeft(menu, parent, trig, w) {
-    menu.hidden = false;
-    menu.setAttribute('data-open', '');
-    const mr = parent.getBoundingClientRect();
-    const tr = trig.getBoundingClientRect();
-    let left = mr.left - w - 8;
-    if (left < 8) left = mr.right + 8;
-    menu.style.left = left + 'px';
-    menu.style.top = Math.max(8, tr.top - 4) + 'px';
-  }
-  function openMore(focusFirst) {
-    placeLeft(moreMenu, userMenu, moreTrig, 176);
-    moreTrig.setAttribute('aria-expanded', 'true');
-    if (focusFirst) {
-      const items = mItems();
-      if (items[0]) items[0].focus();
+    enterAppWithUser(res.profile.username, null);
+  });
+
+  regForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    showErr('');
+    const btn = $('regSubmitBtn');
+    const uVal = $('regUsername').value;
+    const icsVal = $('regIcsUrl').value;
+    btn.disabled = true;
+    btn.textContent = 'Validando calendario…';
+    const res = await window.TurnoSession.registerUsername(uVal, icsVal);
+    btn.disabled = false;
+    btn.textContent = 'Crear y cargar horario';
+    if (!res.ok) {
+      showErr(res.error);
+      return;
     }
+    $('regUsername').value = '';
+    $('regIcsUrl').value = '';
+    enterAppWithUser(res.profile.username, res.rawIcs || null);
+  });
+
+  // Inicio automático si ya hay sesión guardada en el dispositivo
+  const savedUser = window.TurnoSession ? window.TurnoSession.getActiveUsername() : null;
+  if (savedUser) {
+    enterAppWithUser(savedUser, null);
+  } else {
+    $('appShell').hidden = true;
+    $('authScreen').hidden = false;
   }
-  function openTheme(focusFirst) {
-    paintThemeChecks();
-    placeLeft(subMenu, moreMenu, themeTrig, 160);
-    themeTrig.setAttribute('aria-expanded', 'true');
-    if (focusFirst) {
-      const items = subItems();
-      let cur = items[0];
-      for (let i = 0; i < items.length; i++) { if (items[i].dataset.theme === themeMode) cur = items[i]; }
-      cur.focus();
-    }
-  }
-  function closeTheme() {
-    if (subMenu.hidden) return;
-    subMenu.hidden = true;
-    subMenu.removeAttribute('data-open');
-    themeTrig.setAttribute('aria-expanded', 'false');
-  }
-  function closeMore() {
-    closeTheme();
-    if (moreMenu.hidden) return;
-    moreMenu.hidden = true;
-    moreMenu.removeAttribute('data-open');
-    moreTrig.setAttribute('aria-expanded', 'false');
-  }
-  function closeUserAll() {
-    closeMore();
-    setUserMenu(false);
-  }
-  userBtn.addEventListener('click', (e) => { e.stopPropagation(); setUserMenu(userMenu.hidden, true); });
-  userBtn.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowDown' && userMenu.hidden) { e.preventDefault(); setUserMenu(true, true); }
-  });
-  document.addEventListener('click', (e) => {
-    if (!userMenu.hidden && !e.target.closest('.userwrap') && !e.target.closest('#umoremenu') && !e.target.closest('#usubmenu')) closeUserAll();
-  });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      if (!subMenu.hidden) { closeTheme(); themeTrig.focus(); }
-      else if (!moreMenu.hidden) { closeMore(); moreTrig.focus(); }
-      else if (!userMenu.hidden) { closeUserAll(); userBtn.focus(); }
-    }
-  });
-  userMenu.addEventListener('keydown', (e) => {
-    const items = uItems();
-    const i = items.indexOf(document.activeElement);
-    if (e.key === 'ArrowDown') { e.preventDefault(); (items[i + 1] || items[0]).focus(); }
-    else if (e.key === 'ArrowUp') { e.preventDefault(); (items[i - 1] || items[items.length - 1]).focus(); }
-    else if (e.key === 'Home') { e.preventDefault(); items[0].focus(); }
-    else if (e.key === 'End') { e.preventDefault(); items[items.length - 1].focus(); }
-    else if (e.key === 'ArrowRight' && document.activeElement === moreTrig) { e.preventDefault(); openMore(true); }
-    else if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      const t = document.activeElement;
-      if (t === moreTrig) openMore(true);
-      else if (t && t.dataset.act) { closeUserAll(); runUserAction(t.dataset.act); }
-    }
-    else if (e.key === 'Tab') { closeUserAll(); }
-  });
-  userMenu.addEventListener('click', (e) => {
-    const t = e.target.closest('[role="menuitem"]');
-    if (!t) return;
-    if (t === moreTrig) { if (moreMenu.hidden) openMore(false); else closeMore(); return; }
-    if (t.dataset.act) { closeUserAll(); runUserAction(t.dataset.act); }
-  });
-  userMenu.addEventListener('mouseover', (e) => {
-    const t = e.target.closest('[role="menuitem"]');
-    if (!t) return;
-    if (document.activeElement !== t) t.focus({ preventScroll: true });
-    if (t === moreTrig) { if (moreMenu.hidden) openMore(false); }
-    else closeMore();
-  });
-  moreMenu.addEventListener('keydown', (e) => {
-    const items = mItems();
-    const i = items.indexOf(document.activeElement);
-    if (e.key === 'ArrowDown') { e.preventDefault(); (items[i + 1] || items[0]).focus(); }
-    else if (e.key === 'ArrowUp') { e.preventDefault(); (items[i - 1] || items[items.length - 1]).focus(); }
-    else if (e.key === 'Home') { e.preventDefault(); items[0].focus(); }
-    else if (e.key === 'End') { e.preventDefault(); items[items.length - 1].focus(); }
-    else if (e.key === 'ArrowRight' && document.activeElement === themeTrig) { e.preventDefault(); openTheme(true); }
-    else if (e.key === 'ArrowLeft') { e.preventDefault(); closeMore(); moreTrig.focus(); }
-    else if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      const t = document.activeElement;
-      if (t === themeTrig) openTheme(true);
-      else if (t && t.dataset.act) { closeUserAll(); runUserAction(t.dataset.act); }
-    }
-    else if (e.key === 'Tab') { closeUserAll(); }
-  });
-  moreMenu.addEventListener('click', (e) => {
-    const t = e.target.closest('[role="menuitem"]');
-    if (!t) return;
-    if (t === themeTrig) { if (subMenu.hidden) openTheme(false); else closeTheme(); return; }
-    if (t.dataset.act) { closeUserAll(); runUserAction(t.dataset.act); }
-  });
-  moreMenu.addEventListener('mouseleave', () => closeTheme());
-  moreMenu.addEventListener('mouseover', (e) => {
-    const t = e.target.closest('[role="menuitem"]');
-    if (!t) return;
-    if (document.activeElement !== t) t.focus({ preventScroll: true });
-    if (t === themeTrig) { if (subMenu.hidden) openTheme(false); }
-    else closeTheme();
-  });
-  subMenu.addEventListener('keydown', (e) => {
-    const items = subItems();
-    const i = items.indexOf(document.activeElement);
-    if (e.key === 'ArrowDown') { e.preventDefault(); (items[i + 1] || items[0]).focus(); }
-    else if (e.key === 'ArrowUp') { e.preventDefault(); (items[i - 1] || items[items.length - 1]).focus(); }
-    else if (e.key === 'ArrowLeft') { e.preventDefault(); closeTheme(); themeTrig.focus(); }
-    else if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      const t = document.activeElement;
-      if (t && t.dataset.theme) { setTheme(t.dataset.theme); closeUserAll(); userBtn.focus(); }
-    }
-    else if (e.key === 'Tab') { closeUserAll(); }
-  });
-  subMenu.addEventListener('click', (e) => {
-    const t = e.target.closest('[data-theme]');
-    if (t) { setTheme(t.dataset.theme); closeUserAll(); }
-  });
-  subMenu.addEventListener('mouseleave', () => closeTheme());
-  subMenu.addEventListener('mouseover', (e) => {
-    const t = e.target.closest('[role="menuitem"]');
-    if (t && document.activeElement !== t) t.focus({ preventScroll: true });
-  });
+})();
 
 /* Quita el resaltado que inyecta la extensión Asset Inspector */
 (function(){
