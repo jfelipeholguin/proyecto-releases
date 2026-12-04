@@ -540,6 +540,9 @@ body.dark .range .dur{background:rgba(255,255,255,0.08);color:#a1a1aa}
   .uset-stack { padding: 12px 0; border-bottom: 1px solid rgba(0, 0, 0, 0.08); }
   body.dark .uset-stack { border-bottom-color: rgba(255, 255, 255, 0.08); }
   .uset-stack:last-child { border-bottom: 0; }
+  .umenuitem-7 { color: #b91c1c; font-weight: 500; cursor: pointer; }
+  .umenuitem-8 { cursor: pointer; }
+  body.dark .umenuitem-7 { color: #f87171; }
   @media (prefers-reduced-motion: reduce) {
     .umenu, .umenuitem, .umenuitem-2, .umenuitem-3, .umenuitem-4, .umenuitem-5, .umenuitem-6, .umenuitem-7 {
       transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important;
@@ -1263,7 +1266,7 @@ function settingsBody() {
   const prof = activeUser ? window.TurnoSession.getProfile(activeUser) : null;
   const curIcs = (prof && prof.ics_url) ? prof.ics_url : '';
   return '<div class="ubody">' +
-    '<div class="usetrow"><span class="doclabel">Perfil activo</span><span style="font-weight:600">@' + escapeHtml(activeUser || '') + '</span></div>' +
+    '<div class="usetrow"><span class="doclabel">Perfil activo</span><span style="display:flex;align-items:center;gap:10px"><b style="font-weight:600">@' + escapeHtml(activeUser || '') + '</b><button type="button" class="ubtn danger" id="uset-logout">Cerrar sesión</button></span></div>' +
     '<div class="usetrow"><span class="doclabel">Tema</span><span class="uradios">' +
     '<button type="button" class="uradio" data-theme="light">Claro</button>' +
     '<button type="button" class="uradio" data-theme="dark">Oscuro</button>' +
@@ -1285,6 +1288,13 @@ function wireSettings(root) {
   root.querySelectorAll('.uradio').forEach((b) => {
     b.addEventListener('click', () => setTheme(b.dataset.theme));
   });
+  const logoutBtn = root.querySelector('#uset-logout');
+  if (logoutBtn) {
+    logoutBtn.addEventListener('click', () => {
+      closeUmodal();
+      performLogout();
+    });
+  }
   const icsInp = root.querySelector('#uset-ics');
   const saveBtn = root.querySelector('#uset-save-ics');
   const msg = root.querySelector('#uset-ics-msg');

@@ -304,6 +304,11 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
             <span>Borrar todas</span>
           </button>
+          <div style="height:1px;background:rgba(0,0,0,0.06);margin:4px 6px;"></div>
+          <button type="button" class="more-item" id="logoutTasksBtn" role="menuitem" style="color:var(--red)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 8v-2a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h7a2 2 0 0 0 2-2v-2"/><path d="M9 12h12l-3-3"/><path d="M18 15l3-3"/></svg>
+            <span>Cerrar sesión</span>
+          </button>
         </div>
       </div>
     </div>
@@ -491,6 +496,15 @@
           tasks = [];
           save();
           render();
+        });
+      }
+
+      var logoutTasksBtn = document.getElementById('logoutTasksBtn');
+      if (logoutTasksBtn) {
+        logoutTasksBtn.addEventListener('click', function() {
+          moreDropdown.classList.remove('open');
+          if (window.TurnoSession) window.TurnoSession.logout();
+          location.replace('turno-del-dia.html');
         });
       }
 
