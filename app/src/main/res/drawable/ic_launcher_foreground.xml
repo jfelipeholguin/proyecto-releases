@@ -1,17 +1,52 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-  Fase 1 placeholder launcher icon.
-  Brand-neutral per UX-D1 / UX-D2 — replaced in Fase 2.
--->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
+
+    <!-- Riel vertical superior (pasado, monocromo tenue) -->
     <path
-        android:fillColor="#6B6B6B"
-        android:pathData="M54,30 L54,78 M30,54 L78,54"
-        android:strokeColor="#6B6B6B"
-        android:strokeWidth="8"
-        android:strokeLineCap="round" />
+        android:strokeColor="#5E6470"
+        android:strokeWidth="3.6"
+        android:strokeLineCap="round"
+        android:pathData="M37,32L37,45" />
+
+    <!-- Riel vertical inferior (futuro, marfil editorial) -->
+    <path
+        android:strokeColor="#F5F6F2"
+        android:strokeWidth="3.6"
+        android:strokeLineCap="round"
+        android:pathData="M37,63L37,76" />
+
+    <!-- Bloque pasado (arriba) -->
+    <path
+        android:strokeColor="#6B7280"
+        android:strokeWidth="4.4"
+        android:strokeLineCap="round"
+        android:pathData="M47,37L67,37" />
+
+    <!-- Bloque próximo (abajo) -->
+    <path
+        android:strokeColor="#F5F6F2"
+        android:strokeWidth="4.8"
+        android:strokeLineCap="round"
+        android:pathData="M47,71L73,71" />
+
+    <!-- Línea viva de AHORA (coral característico de Tempo) -->
+    <path
+        android:strokeColor="#FF5E5E"
+        android:strokeWidth="4.8"
+        android:strokeLineCap="round"
+        android:pathData="M46,54L76,54" />
+
+    <!-- Punto vivo de AHORA en el riel -->
+    <path
+        android:fillColor="#FF5E5E"
+        android:pathData="M31.2,54a5.8,5.8 0 1,0 11.6,0a5.8,5.8 0 1,0 -11.6,0z" />
+
+    <!-- Núcleo luminoso sutil del punto -->
+    <path
+        android:fillColor="#FFF5F5"
+        android:pathData="M34.9,54a2.1,2.1 0 1,0 4.2,0a2.1,2.1 0 1,0 -4.2,0z" />
 </vector>
