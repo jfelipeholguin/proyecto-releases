@@ -337,7 +337,7 @@ body.dark .range .dur{background:rgba(255,255,255,0.08);color:#a1a1aa}
   .uradio.on { background: #18181B; color: #fff; border-color: #18181B; }
   .ubtn { font: inherit; font-size: 0.8rem; font-weight: 500; border: 1px solid rgba(0, 0, 0, 0.1); background: transparent; color: inherit; border-radius: 8px; padding: 6px 12px; cursor: pointer; }
   @media (hover: hover) { .ubtn:hover { background: rgba(0, 0, 0, 0.04); } }
-  .ubtn.danger { color: oklch(63.7% 0.237 25.331); border-color: color-mix(in oklab, oklch(63.7% 0.237 25.331) 30%, transparent); }
+  .ubtn.danger { color: #dc2626; border-color: rgba(220, 38, 38, 0.35); }
   .ubtn-row { display: flex; gap: 8px; margin-top: 16px; justify-content: flex-end; }
   .ushort { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px solid rgba(0, 0, 0, 0.06); font-size: 0.85rem; }
   .ushort:last-child { border-bottom: 0; }
@@ -1335,13 +1335,8 @@ function runUserAction(act) {
   else if (act === 'cambios') location.href = '../cambios.html';
   else if (act === 'settings') openUmodal('Ajustes', settingsBody(), wireSettings);
   else if (act === 'signout') {
-    openUmodal('Cerrar sesión', signoutBody(), (root) => {
-      root.querySelector('#uso-cancel').addEventListener('click', closeUmodal);
-      root.querySelector('#uso-go').addEventListener('click', () => {
-        closeUmodal();
-        performLogout();
-      });
-    });
+    closeUmodal();
+    performLogout();
   }
 }
 
@@ -1451,7 +1446,10 @@ function enterAppWithUser(username, preloadedRawIcs) {
 }
 
 function performLogout() {
-  window.TurnoSession.logout();
+  if (window.TurnoSession) window.TurnoSession.logout();
+  try { localStorage.removeItem('turno:active_user'); } catch (e) {}
+  closeUmodal();
+  closeUserAll();
   activeUser = null;
   byDay = new Map();
   personalByDay = new Map();
@@ -1462,6 +1460,7 @@ function performLogout() {
   $('authScreen').hidden = false;
   $('authErr').hidden = true;
   $('loginUsername').value = '';
+  window.scrollTo(0, 0);
   $('loginUsername').focus();
 }
 
