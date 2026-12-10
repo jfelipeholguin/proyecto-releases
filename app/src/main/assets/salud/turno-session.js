@@ -27,6 +27,37 @@
     }
   }
 
+  function getAuthToken(username) {
+    if (!username) return '';
+    try {
+      return String(localStorage.getItem(uKey(username, 'token')) || '');
+    } catch (e) {
+      return '';
+    }
+  }
+
+  function saveAuthToken(username, token) {
+    if (!username || !token) return;
+    try {
+      localStorage.setItem(uKey(username, 'token'), String(token));
+    } catch (e) {}
+  }
+
+  function clearAuthToken(username) {
+    if (!username) return;
+    try {
+      localStorage.removeItem(uKey(username, 'token'));
+    } catch (e) {}
+  }
+
+  function authHeaders(username, includeJson) {
+    var h = {};
+    if (includeJson) h['Content-Type'] = 'application/json';
+    var tok = getAuthToken(username);
+    if (tok) h['X-Turno-Token'] = tok;
+    return h;
+  }
+
   function getActiveUsername() {
     try {
       return normalizeUsername(localStorage.getItem(ACTIVE_USER_KEY));
@@ -200,34 +231,6 @@
       ? remote.personal_events
       : {};
     var tasks = Array.isArray(remote.tasks) ? remote.tasks : [];
-    var patchNeeded = {};
-    var needsUpload = false;
-
-    // Migración única de datos locales previos para jholguin
-    if (u === 'jholguin') {
-      try {
-        var migrated = localStorage.getItem(uKey(u, 'migrated_legacy'));
-        if (!migrated) {
-          var legPersonal = safeParse(localStorage.getItem('turno-personal'), null);
-          if (legPersonal && typeof legPersonal === 'object' && Object.keys(legPersonal).length > 0 && Object.keys(personal).length === 0) {
-            personal = legPersonal;
-            patchNeeded.personal_events = personal;
-            needsUpload = true;
-          }
-          var legTasks = safeParse(localStorage.getItem('turno_tasks_v1'), null);
-          if (Array.isArray(legTasks) && legTasks.length > 0 && tasks.length === 0) {
-            tasks = legTasks;
-            patchNeeded.tasks = tasks;
-            needsUpload = true;
-          }
-          var legIcs = safeParse(localStorage.getItem('turno-ics-cache'), null);
-          if (legIcs && legIcs.ics && !getICSCache(u)) {
-            saveICSCache(legIcs.ics, u);
-          }
-          localStorage.setItem(uKey(u, 'migrated_legacy'), '1');
-        }
-      } catch (e) {}
-    }
 
     saveLocalProfileMeta(remote);
     try {
@@ -238,36 +241,43 @@
       }
     } catch (e) {}
 
-    if (needsUpload) {
-      fetchWithTimeout(PROFILE_API, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(Object.assign({ action: 'sync', username: u }, patchNeeded))
-      }, 9000).catch(function () {});
-    }
-
     return getProfile(u);
   }
 
-  async function loginUsername(rawUsername) {
+  async function loginUsername(rawUsername, rawPin) {
     var u = normalizeUsername(rawUsername);
     if (!u) {
       return { ok: false, error: 'Escribe un username válido (solo letras, números, punto o guion, sin espacios).' };
     }
+    var pinStr = rawPin !== undefined && rawPin !== null ? String(rawPin).trim() : '';
     try {
-      var res = await fetchWithTimeout(PROFILE_API + '?username=' + encodeURIComponent(u), { cache: 'no-store' }, 9000);
+      var res = await fetchWithTimeout(PROFILE_API, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'login', username: u, pin: pinStr })
+      }, 9000);
       var data = await res.json().catch(function () { return null; });
+      if (res.status === 401 && data && data.requiresPin) {
+        return {
+          ok: false,
+          requiresPin: true,
+          invalidPin: !!data.invalidPin,
+          error: data.error || 'Ingresa tu PIN para continuar.'
+        };
+      }
       if (res.status === 404 || (data && data.exists === false)) {
         return { ok: false, error: 'Ese username no existe aún. Créalo en la pestaña "Crear perfil".' };
       }
       if (!res.ok || !data || !data.success || !data.profile) {
         return { ok: false, error: (data && data.error) || 'No se pudo consultar el perfil.' };
       }
+      if (data.token) {
+        saveAuthToken(u, data.token);
+      }
       var prof = hydrateFromRemoteProfile(data.profile);
       try { localStorage.setItem(ACTIVE_USER_KEY, u); } catch (e) {}
       return { ok: true, profile: prof };
     } catch (err) {
-      // Fallback offline si ya había entrado antes en este teléfono
       var cached = getProfile(u);
       if (cached) {
         try { localStorage.setItem(ACTIVE_USER_KEY, u); } catch (e) {}
@@ -332,7 +342,7 @@
     try {
       var res = await fetchWithTimeout(PROFILE_API, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: authHeaders(u, true),
         body: JSON.stringify({ action: 'sync', username: u, ics_url: icsUrl })
       }, 9000);
       var data = await res.json().catch(function () { return null; });
@@ -361,7 +371,7 @@
       pendingPatch = {};
       fetchWithTimeout(PROFILE_API, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: authHeaders(u, true),
         body: JSON.stringify(body)
       }, 9000).catch(function () {});
     }, 350);
@@ -371,7 +381,10 @@
     var u = getActiveUsername();
     if (!u) return null;
     try {
-      var res = await fetchWithTimeout(PROFILE_API + '?username=' + encodeURIComponent(u), { cache: 'no-store' }, 8000);
+      var res = await fetchWithTimeout(PROFILE_API + '?username=' + encodeURIComponent(u), {
+        cache: 'no-store',
+        headers: authHeaders(u, false)
+      }, 8000);
       if (!res.ok) return null;
       var data = await res.json();
       if (data && data.success && data.profile) {

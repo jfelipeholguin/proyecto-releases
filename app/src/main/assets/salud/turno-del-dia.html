@@ -3,6 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#14161B">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tempo">
+<link rel="manifest" href="manifest.json">
 <title>Tempo</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 108 108'><rect width='108' height='108' rx='24' fill='%2314161B'/><line x1='37' y1='32' x2='37' y2='45' stroke='%235E6470' stroke-width='4' stroke-linecap='round'/><line x1='37' y1='63' x2='37' y2='76' stroke='%23F5F6F2' stroke-width='4' stroke-linecap='round'/><line x1='47' y1='37' x2='67' y2='37' stroke='%236B7280' stroke-width='5' stroke-linecap='round'/><line x1='47' y1='71' x2='73' y2='71' stroke='%23F5F6F2' stroke-width='5' stroke-linecap='round'/><line x1='46' y1='54' x2='76' y2='54' stroke='%23FF5E5E' stroke-width='5' stroke-linecap='round'/><circle cx='37' cy='54' r='6' fill='%23FF5E5E'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -45,18 +49,77 @@ h1 .word{font-style:italic;font-weight:400}
 .sum b{color:var(--ink);font-variant-numeric:tabular-nums}
 
 .timeline{margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 18px;box-shadow:0 8px 20px -18px rgba(24,27,32,.35)}
-.blk{position:relative;padding:14px 4px 14px 16px;animation:rise .35s both}
+.blk{position:relative;padding:16px 2px;animation:rise .35s both}
 .blk+.blk{border-top:1px solid var(--line)}
-.blk::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:2px;background:var(--neutral)}
-.name{font-size:14.5px;font-weight:600;line-height:1.3;margin-top:2px}
-.range{margin-top:3px;font-size:12.5px;color:var(--range);font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:7px}
-.range .dur{font-size:11px;font-weight:600;letter-spacing:.02em;color:var(--ink-soft);background:#eef0ea;padding:1px 6px;border-radius:4px}
+.name{font-size:15px;font-weight:600;line-height:1.35;margin-top:6px}
+.range{font-size:12.5px;color:var(--range);font-variant-numeric:tabular-nums;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.range .dur{font-size:11.5px;font-weight:500;letter-spacing:.01em;color:var(--range)}
 .range.end-range{margin-top:8px}
-body.dark .range .dur{background:rgba(255,255,255,0.08);color:#a1a1aa}
 .range sup{font-size:9px;letter-spacing:.04em;margin-left:3px}
 .note{margin-top:2px;font-size:12px;color:var(--ink-soft);font-style:italic}
-.blk.gap .name{font-weight:500;font-style:italic;color:var(--ink-soft)}
-.blk.gap::before{background:repeating-linear-gradient(to bottom,var(--neutral) 0 3px,transparent 3px 7px)}
+.blk.gap .name{font-weight:500;font-style:italic;color:var(--ink-soft);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.blk.gap[data-gap-start]{cursor:pointer}
+.blk.gap[data-gap-start]:active{opacity:.7}
+.gap-cta{font-style:normal;font-size:11.5px;font-weight:600;color:var(--range);letter-spacing:.01em}
+.blk.personal{cursor:pointer}
+.blk.personal:active{opacity:.8}
+
+/* Cápsula visual del horario laboral */
+.work-group{margin:10px -6px;padding:10px 14px 4px;background:var(--paper);border:1px solid var(--line);border-radius:12px}
+.work-group-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.wg-title{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+.wg-dot{width:6px;height:6px;border-radius:50%;background:var(--ink);flex:none}
+.wg-meta{font-size:11.5px;font-weight:600;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.work-group .blk{padding:12px 0}
+.work-group .blk:first-of-type{padding-top:12px}
+body.dark .work-group{background:rgba(255,255,255,0.035);border-color:rgba(255,255,255,0.1)}
+
+/* Cápsula abierta para evento personal con pasos internos */
+.pers-group{margin:10px -6px;padding:12px 14px 10px;background:var(--card);border:1.5px solid var(--ink);border-radius:12px;cursor:pointer;animation:rise .35s both}
+.pers-group+.blk,.blk+.pers-group{border-top:0}
+.pers-group-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.pg-title{font-size:15px;font-weight:600;line-height:1.25;color:var(--ink)}
+.pg-meta{font-size:12px;color:var(--range);font-variant-numeric:tabular-nums;flex-shrink:0}
+.step-list{display:flex;flex-direction:column;gap:2px;padding-top:6px}
+.step-row{display:flex;align-items:center;gap:10px;padding:7px 2px;border-bottom:1px solid rgba(0,0,0,0.04)}
+.step-row:last-child{border-bottom:0}
+.step-chk{width:19px;height:19px;border-radius:50%;border:1.5px solid var(--ink-soft);background:transparent;display:inline-flex;align-items:center;justify-content:center;flex:none;cursor:pointer;padding:0;color:var(--card);font-size:11px;font-weight:700;transition:background .15s,border-color .15s}
+.step-chk.on{background:var(--ink);border-color:var(--ink)}
+.step-title{flex:1;min-width:0;font-size:13.5px;font-weight:500;line-height:1.35;color:var(--ink)}
+.step-row.done .step-title{text-decoration:line-through;color:var(--ink-soft);opacity:.65}
+.step-meta{font-size:11.5px;color:var(--range);font-variant-numeric:tabular-nums;flex-shrink:0}
+.step-del{border:0;background:transparent;color:var(--ink-soft);cursor:pointer;font-size:12px;padding:2px 6px;opacity:.65}
+.step-del:hover{opacity:1;color:#b91c1c}
+body.dark .pers-group{border-color:#e4e4e7}
+body.dark .step-row{border-bottom-color:rgba(255,255,255,0.06)}
+
+/* Planificador vertical de tiempo libre */
+.vp-card{margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 16px 18px;box-shadow:0 10px 26px -18px rgba(24,27,32,.35);animation:rise .25s both}
+.vp-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.vp-title-wrap{min-width:0}
+.vp-title{font-family:'Fraunces',serif;font-size:18px;font-weight:600;line-height:1.2}
+.vp-sub{font-size:12px;color:var(--ink-soft);font-variant-numeric:tabular-nums;margin-top:3px}
+.vp-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.vp-btn{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;padding:7px 11px;font-size:12.5px;font-weight:600;cursor:pointer;transition:background .15s,color .15s}
+.vp-btn.primary{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.vp-btn:active{transform:scale(.97)}
+.vp-hint{margin-top:10px;font-size:11.5px;color:var(--ink-soft);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.vp-readout{font-variant-numeric:tabular-nums;font-weight:600;color:var(--ink)}
+.vp-body{display:flex;gap:10px;margin-top:12px;align-items:stretch}
+.vp-ticks{position:relative;width:44px;flex-shrink:0;font-size:11px;color:var(--range);font-variant-numeric:tabular-nums;user-select:none}
+.vp-tick{position:absolute;left:0;right:0;transform:translateY(-50%);line-height:1}
+.vp-track{position:relative;flex:1;height:360px;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;touch-action:none;user-select:none}
+.vp-gridline{position:absolute;left:0;right:0;height:1px;background:var(--line);opacity:.65;pointer-events:none}
+.vp-block{position:absolute;left:6px;right:6px;background:var(--card);border:1.5px solid var(--ink);border-radius:10px;padding:7px 10px;cursor:grab;touch-action:none;user-select:none;display:flex;flex-direction:column;justify-content:center;gap:2px;box-shadow:0 3px 10px -4px rgba(24,27,32,.18);transition:box-shadow .15s,transform .15s;overflow:hidden}
+.vp-block.dragging{cursor:grabbing;z-index:10;box-shadow:0 12px 24px -8px rgba(24,27,32,.32);transform:scale(1.01)}
+.vp-block-title{font-size:13.5px;font-weight:600;line-height:1.2;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vp-block-time{font-size:11.5px;color:var(--ink-soft);font-variant-numeric:tabular-nums;line-height:1.2}
+.vp-empty-track{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;font-size:12.5px;color:var(--ink-soft);pointer-events:none}
+.vp-presets{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
+.vp-chip{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:5px 11px;font-size:12px;font-weight:600;cursor:pointer}
+.vp-chip.on{background:var(--ink);color:var(--card);border-color:var(--ink)}
+body.dark .vp-track{background:#111317}
+body.dark .vp-block{background:#1e222a;border-color:#e4e4e7}
 
 .empty{display:none;text-align:center;padding:56px 24px;margin-top:20px;color:var(--ink-soft);border:1px dashed var(--line);border-radius:14px;background:#fff}
 .empty.on{display:block;animation:rise .4s both}
@@ -74,10 +137,9 @@ body.dark .range .dur{background:rgba(255,255,255,0.08);color:#a1a1aa}
 .pdel{float:right;border:0;background:transparent;color:var(--ink-soft);cursor:pointer;font-size:12px;line-height:1.4;padding:2px 0 2px 10px;opacity:.55}
 .pdel:hover{opacity:1;color:#b91c1c}
 .pdel:focus-visible{outline:2px solid var(--ink);outline-offset:2px;opacity:1}
-.blk.derived::before{background:var(--ink)}
 .blk.derived .name{font-style:italic}
 .timeline{position:relative}
-#nowline{position:absolute;left:8px;right:8px;display:flex;align-items:center;z-index:5;pointer-events:none;transform:translateY(-50%)}
+#nowline{position:absolute;left:10px;right:10px;display:flex;align-items:center;z-index:5;pointer-events:none;transform:translateY(-50%)}
 #nowline[hidden]{display:none}
 .nowdot{width:11px;height:11px;border-radius:50%;background:#FF5E5E;flex:none}
 .nowbar{height:2px;flex:1;background:#FF5E5E;border-radius:2px}
@@ -659,6 +721,7 @@ body.dark .range .dur{background:rgba(255,255,255,0.08);color:#a1a1aa}
     </div>
 
     <div class="timeline" id="timeline" hidden></div>
+    <div class="vp-card" id="vplanner" hidden></div>
     <div class="empty" id="empty"><b id="emptyTitle">Sin turno</b><span id="emptyMsg"></span></div>
   </div>
 </div>
@@ -677,61 +740,8 @@ body.dark .range .dur{background:rgba(255,255,255,0.08);color:#a1a1aa}
 <script src="turno-session.js"></script>
 <script>
 /* ================= CONFIG ================= */
-const ICS_URL='https://apps.mypurecloud.com/platform/api/v2/workforcemanagement/calendar/data/ics?calendarId=17UzhvGFsCxnoMifXtu4W8o6qtHAC7grc0wu6Dmp_aI';
 const OFF_MS=-5*60*60000; /* America/Bogota = UTC-5, sin DST */
 const DAY_MS=86400000;
-
-/* Datos embebidos (respaldo offline): noviembre de 2026, tiempos UTC */
-const EMBEDDED=[
- ["20261102T100000Z","20261102T120000Z","Tiempo libre"],
- ["20261102T120000Z","20261102T230000Z","Tiempo libre"],
- ["20261102T230000Z","20261103T044500Z","Tiempo libre"],
- ["20261103T100000Z","20261103T120000Z","Tiempo libre"],
- ["20261103T130000Z","20261103T140000Z","Capacitación"],
- ["20261103T140000Z","20261103T150000Z","En la cola"],
- ["20261103T150000Z","20261103T151500Z","Descanso"],
- ["20261103T151500Z","20261103T180000Z","En la cola"],
- ["20261103T180000Z","20261103T183000Z","Comida"],
- ["20261103T183000Z","20261103T203000Z","En la cola"],
- ["20261103T203000Z","20261103T210000Z","No disponible"],
- ["20261103T230000Z","20261104T044500Z","Tiempo libre"],
- ["20261104T100000Z","20261104T120000Z","Tiempo libre"],
- ["20261104T120000Z","20261104T140000Z","En la cola"],
- ["20261104T140000Z","20261104T141500Z","Descanso"],
- ["20261104T141500Z","20261104T170000Z","En la cola"],
- ["20261104T170000Z","20261104T173000Z","Comida"],
- ["20261104T173000Z","20261104T193000Z","En la cola"],
- ["20261104T193000Z","20261104T200000Z","No disponible"],
- ["20261104T230000Z","20261105T044500Z","Tiempo libre"],
- ["20261105T120000Z","20261105T130000Z","Capacitación"],
- ["20261105T130000Z","20261105T140000Z","En la cola"],
- ["20261105T140000Z","20261105T141500Z","Descanso"],
- ["20261105T141500Z","20261105T170000Z","En la cola"],
- ["20261105T170000Z","20261105T173000Z","Comida"],
- ["20261105T173000Z","20261105T193000Z","En la cola"],
- ["20261105T193000Z","20261105T200000Z","No disponible"],
- ["20261105T230000Z","20261106T044500Z","Tiempo libre"],
- ["20261106T100000Z","20261106T120000Z","Tiempo libre"],
- ["20261106T120000Z","20261106T134500Z","En la cola"],
- ["20261106T134500Z","20261106T140000Z","Descanso"],
- ["20261106T140000Z","20261106T143000Z","Capacitación"],
- ["20261106T143000Z","20261106T163000Z","En la cola"],
- ["20261106T163000Z","20261106T170000Z","Comida"],
- ["20261106T170000Z","20261106T193000Z","En la cola"],
- ["20261106T193000Z","20261106T200000Z","No disponible"],
- ["20261106T230000Z","20261107T044500Z","Tiempo libre"],
- ["20261107T100000Z","20261107T120000Z","Tiempo libre"],
- ["20261107T124500Z","20261107T144500Z","En la cola"],
- ["20261107T144500Z","20261107T150000Z","Descanso"],
- ["20261107T150000Z","20261107T171500Z","En la cola"],
- ["20261107T171500Z","20261107T174500Z","Comida"],
- ["20261107T174500Z","20261107T201500Z","En la cola"],
- ["20261107T201500Z","20261107T204500Z","No disponible"],
- ["20261107T230000Z","20261108T044500Z","Tiempo libre"],
- ["20261108T100000Z","20261108T120000Z","Tiempo libre"],
- ["20261108T120000Z","20261108T230000Z","Tiempo libre"],
- ["20261108T230000Z","20261109T044500Z","Tiempo libre"]
-].map(([s,e,t])=>({start:icsTs(s),end:icsTs(e),summary:t}));
 
 /* ================= UTILIDADES ================= */
 const $=id=>document.getElementById(id);
@@ -818,7 +828,21 @@ function loadPersonal(){
     for(const k of Object.keys(raw)){
       if(!/^\d{4}-\d{2}-\d{2}$/.test(k)||!Array.isArray(raw[k]))continue;
       const arr=raw[k].filter(e=>e&&typeof e.start==='number'&&typeof e.end==='number'&&typeof e.name==='string')
-        .map(e=>({id:String(e.id||''),name:e.name,start:e.start,end:e.end}));
+        .map(e=>({
+          id:String(e.id||''),
+          name:e.name,
+          start:e.start,
+          end:e.end,
+          steps:Array.isArray(e.steps)
+            ? e.steps.filter(s=>s&&typeof s.title==='string'&&s.title.trim())
+                .map(s=>({
+                  id:String(s.id||Date.now().toString(36)+Math.random().toString(36).slice(2,6)),
+                  title:s.title.trim(),
+                  mins:(typeof s.mins==='number'&&s.mins>0)?Math.round(s.mins):null,
+                  done:!!s.done
+                }))
+            : []
+        }));
       if(arr.length)personalByDay.set(k,arr);
     }
   }catch(err){}
@@ -861,7 +885,7 @@ function wireAddEvt(root){
     let e=wallToMs(selected,end.value);
     if(e<=s)e+=DAY_MS; /* termina al día siguiente */
     const arr=personalByDay.get(selected)||[];
-    arr.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),name:n,start:s,end:e});
+    arr.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),name:n,start:s,end:e,steps:[]});
     arr.sort((a,b)=>a.start-b.start);
     personalByDay.set(selected,arr);
     savePersonal();
@@ -871,74 +895,490 @@ function wireAddEvt(root){
   root.querySelector('#uad-save').addEventListener('click',save);
   root.addEventListener('keydown',(e)=>{if(e.key==='Enter'&&e.target.tagName!=='BUTTON'){e.preventDefault();save()}});
 }
-$('timeline').addEventListener('click',(e)=>{
-  const b=e.target.closest('[data-pdel]');
-  if(!b)return;
-  const arr=(personalByDay.get(selected)||[]).filter(p=>p.id!==b.dataset.pdel);
-  if(arr.length)personalByDay.set(selected,arr);
-  else personalByDay.delete(selected);
+
+function findPersonalEvent(day, pid){
+  const arr=personalByDay.get(day)||[];
+  return arr.find(p=>p.id===pid)||null;
+}
+
+function togglePersonalStep(day, pid, sid){
+  const ev=findPersonalEvent(day, pid);
+  if(!ev||!Array.isArray(ev.steps))return;
+  const st=ev.steps.find(s=>s.id===sid);
+  if(!st)return;
+  st.done=!st.done;
   savePersonal();
-  render();
+  if(plannerWin) renderPlanner();
+  else render();
+}
+
+function openStepsModal(day, pid, afterChange){
+  const ev=findPersonalEvent(day, pid);
+  if(!ev)return;
+  if(!Array.isArray(ev.steps)) ev.steps=[];
+
+  const buildInner=()=>{
+    const cur=findPersonalEvent(day, pid);
+    if(!cur)return '';
+    const steps=cur.steps||[];
+    let cursor=cur.start;
+    const rowsHtml=steps.length
+      ? steps.map(s=>{
+          let meta='';
+          if(s.mins&&s.mins>0){
+            const sEnd=Math.min(cur.end, cursor+s.mins*60000);
+            meta=`${fmtHM(cursor)} · ${fmtDur(s.mins)}`;
+            cursor=sEnd;
+          }
+          return `<div class="step-row${s.done?' done':''}">
+            <button type="button" class="step-chk${s.done?' on':''}" data-m-toggle="${escapeHtml(s.id)}" aria-label="Marcar">${s.done?'✓':''}</button>
+            <span class="step-title">${escapeHtml(s.title)}</span>
+            ${meta?`<span class="step-meta">${meta}</span>`:''}
+            <button type="button" class="step-del" data-m-del="${escapeHtml(s.id)}" aria-label="Eliminar paso">✕</button>
+          </div>`;
+        }).join('')
+      : '<p style="color:var(--ink-soft);font-size:13px;margin:4px 0 12px">Aún no hay pasos internos. Agrega el primero abajo.</p>';
+
+    return '<div class="ubody">'+
+      '<p class="uform-day">'+escapeHtml(cur.name)+' · '+fmtHM(cur.start)+'–'+fmtHM(cur.end)+'</p>'+
+      '<div id="m-steps-list" style="margin-bottom:12px">'+rowsHtml+'</div>'+
+      '<div class="uform-row">'+
+      '<label class="uflabel" style="flex:2">Paso<input type="text" id="m-step-title" class="uinput" maxlength="80" placeholder="Ej. Comprar leche al D1" autocomplete="off"></label>'+
+      '<label class="uflabel" style="flex:1">Min (opc.)<input type="number" id="m-step-mins" class="uinput" min="1" max="600" placeholder="—"></label>'+
+      '</div>'+
+      '<p class="uform-err" id="m-step-err" hidden></p>'+
+      '<div class="ubtn-row">'+
+      '<button type="button" class="ubtn" id="m-step-close">Listo</button>'+
+      '<button type="button" class="ubtn primary" id="m-step-add">+ Agregar paso</button>'+
+      '</div>'+
+      '</div>';
+  };
+
+  const wire=(root)=>{
+    const rebind=()=>{
+      root.innerHTML=buildInner();
+      wire(root);
+      const inp=root.querySelector('#m-step-title');
+      if(inp) inp.focus();
+    };
+
+    root.querySelectorAll('[data-m-toggle]').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        const cur=findPersonalEvent(day, pid);
+        const st=cur&&cur.steps&&cur.steps.find(x=>x.id===btn.dataset.mToggle);
+        if(st){ st.done=!st.done; savePersonal(); if(afterChange) afterChange(); rebind(); }
+      });
+    });
+
+    root.querySelectorAll('[data-m-del]').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        const cur=findPersonalEvent(day, pid);
+        if(cur&&Array.isArray(cur.steps)){
+          cur.steps=cur.steps.filter(x=>x.id!==btn.dataset.mDel);
+          savePersonal();
+          if(afterChange) afterChange();
+          rebind();
+        }
+      });
+    });
+
+    root.querySelector('#m-step-close').addEventListener('click',closeUmodal);
+
+    const addStep=()=>{
+      const titleInp=root.querySelector('#m-step-title');
+      const minsInp=root.querySelector('#m-step-mins');
+      const errEl=root.querySelector('#m-step-err');
+      const title=titleInp.value.trim();
+      if(!title){ errEl.textContent='Escribe el nombre del paso.'; errEl.hidden=false; return; }
+      const rawM=Number(minsInp.value);
+      const mins=(minsInp.value!==''&&Number.isFinite(rawM)&&rawM>0)?Math.round(rawM):null;
+      const cur=findPersonalEvent(day, pid);
+      if(!cur)return closeUmodal();
+      if(!Array.isArray(cur.steps)) cur.steps=[];
+      cur.steps.push({
+        id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),
+        title,
+        mins,
+        done:false
+      });
+      savePersonal();
+      if(afterChange) afterChange();
+      rebind();
+    };
+
+    root.querySelector('#m-step-add').addEventListener('click',addStep);
+    root.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName!=='BUTTON'){e.preventDefault();addStep();}});
+    const tInp=root.querySelector('#m-step-title');
+    if(tInp) tInp.focus();
+  };
+
+  openUmodal('Pasos dentro del evento', buildInner(), wire);
+}
+
+$('timeline').addEventListener('click',(e)=>{
+  const stBtn=e.target.closest('[data-step-toggle]');
+  if(stBtn){
+    e.stopPropagation();
+    togglePersonalStep(selected, stBtn.dataset.pid, stBtn.dataset.stepToggle);
+    return;
+  }
+  const addStepBtn=e.target.closest('[data-pstep-add]');
+  if(addStepBtn){
+    e.stopPropagation();
+    openStepsModal(selected, addStepBtn.dataset.pstepAdd, render);
+    return;
+  }
+  const b=e.target.closest('[data-pdel]');
+  if(b){
+    e.stopPropagation();
+    const arr=(personalByDay.get(selected)||[]).filter(p=>p.id!==b.dataset.pdel);
+    if(arr.length)personalByDay.set(selected,arr);
+    else personalByDay.delete(selected);
+    savePersonal();
+    render();
+    return;
+  }
+  const gapEl=e.target.closest('.blk.gap[data-gap-start]');
+  if(gapEl){
+    openPlannerForRange(+gapEl.dataset.gapStart,+gapEl.dataset.gapEnd);
+    return;
+  }
+  const persEl=e.target.closest('.blk.personal[data-pid]');
+  if(persEl){
+    openPlannerForRange(+persEl.dataset.start,+persEl.dataset.end);
+  }
 });
 
-/* ================= SISTEMA (eventos derivados solo si el perfil lo tiene activo) ================= */
-const WAKE_LEAD_MS=(3*60+20)*60000, SLEEP_MS=8*3600000, COCINA_GAP_MS=35*60000, COCINA_MS=30*60000;
-let derivedByDay=new Map();
-function isDerivedEnabled(){
-  if(!activeUser||!window.TurnoSession)return false;
-  const prof=window.TurnoSession.getProfile(activeUser);
-  return !!(prof&&prof.config&&prof.config.derivedRoutine);
-}
-function buildDerived(){
-  derivedByDay=new Map();
-  if(!isDerivedEnabled())return;
-  for(const arr of byDay.values()){
-    const anchor=arr.find(e=>e.summary==='En la cola');
-    if(!anchor)continue;
-    const wake=anchor.start-WAKE_LEAD_MS;
-    const sleepS=wake-SLEEP_MS;
-    const cocE=sleepS-COCINA_GAP_MS, cocS=cocE-COCINA_MS;
-    const evs=[
-      {start:cocS,end:cocE,summary:'Cocina',derived:true},
-      {start:sleepS,end:wake,summary:'Dormir',derived:true},
-      {start:wake,end:wake,summary:'Levantarse',derived:true}
-    ];
-    for(const e of evs){
-      const dk=dayKey(e.start);
-      if(!derivedByDay.has(dk))derivedByDay.set(dk,[]);
-      derivedByDay.get(dk).push(e);
-    }
-  }
-  for(const arr of derivedByDay.values())arr.sort((a,b)=>a.start-b.start);
+/* ================= PLANIFICADOR VERTICAL DE TIEMPO LIBRE ================= */
+let plannerWin=null; /* { dayKey, startMs, endMs } */
+
+function getFixedBlocksForDay(day){
+  const evs=byDay.get(day)||[];
+  const der=derivedByDay.get(day)||[];
+  return buildBlocks(evs.concat(der)).blocks;
 }
 
-/* ================= SUEÑO EN CURSO ================= */
-function findLiveSleep(nowMs){
-  if(!isDerivedEnabled())return null;
-  for(const arr of derivedByDay.values()){
-    const d=arr.find(e=>e.summary==='Dormir'&&e.start<=nowMs&&nowMs<e.end);
-    if(d)return d;
+function openPlannerForRange(targetStart, targetEnd){
+  const fixed=getFixedBlocksForDay(selected);
+  let winStart=targetStart, winEnd=targetEnd;
+  let prevEnd=null, nextStart=null;
+  for(const b of fixed){
+    if(b.end<=targetStart && (prevEnd===null || b.end>prevEnd)) prevEnd=b.end;
+    if(b.start>=targetEnd && (nextStart===null || b.start<nextStart)) nextStart=b.start;
   }
-  return null;
+  if(prevEnd!==null && prevEnd<=targetStart) winStart=prevEnd;
+  if(nextStart!==null && nextStart>=targetEnd) winEnd=nextStart;
+  if(winEnd<=winStart){ winStart=targetStart; winEnd=targetEnd; }
+  plannerWin={ dayKey: selected, startMs: winStart, endMs: winEnd };
+  renderPlanner();
 }
-function sleepLiveText(nowMs,sleepStart,wakeMs){
-  if(!(sleepStart<=nowMs&&nowMs<wakeMs))return '';
-  return fmtDur(Math.ceil((wakeMs-nowMs)/60000));
+
+function closePlanner(){
+  plannerWin=null;
+  const vp=$('vplanner');
+  if(vp){ vp.hidden=true; vp.innerHTML=''; }
+  render();
 }
-function paintSleepLive(){
-  const el=document.getElementById('sleepLive');
-  if(!el)return;
-  let txt='';
-  if(activeUser&&selected===dayKey(Date.now())){
-    const d=findLiveSleep(Date.now());
-    if(d){
-      txt=sleepLiveText(Date.now(),d.start,d.end);
-      el.title='Despiertas '+fmtHM(d.end)+' · dormido '+fmtDur(Math.floor((Date.now()-d.start)/60000));
+
+function getPlannerEvents(win){
+  const list=personalByDay.get(win.dayKey)||[];
+  return list.filter(ev=>ev.start>=win.startMs && ev.end<=win.endMs);
+}
+
+function getPlannerGaps(events, excludeId, win){
+  const totalMs=win.endMs-win.startMs;
+  const occ=events
+    .filter(x=>x.id!==excludeId)
+    .map(x=>[Math.max(0,x.start-win.startMs), Math.min(totalMs,x.end-win.startMs)])
+    .filter(([s,e])=>e>s)
+    .sort((a,b)=>a[0]-b[0]);
+  const gaps=[];
+  let cur=0;
+  for(const [s,e] of occ){
+    if(s>cur) gaps.push([cur,s]);
+    cur=Math.max(cur,e);
+  }
+  if(cur<totalMs) gaps.push([cur,totalMs]);
+  return gaps;
+}
+
+function findFirstFitOffsetInWin(events, durMs, win){
+  const gaps=getPlannerGaps(events,null,win);
+  const fit=gaps.find(([s,e])=>e-s>=durMs);
+  return fit ? fit[0] : null;
+}
+
+function clampNonOverlappingInWin(candidateMs, durMs, events, excludeId, win){
+  const gaps=getPlannerGaps(events,excludeId,win).filter(([s,e])=>e-s>=durMs);
+  if(!gaps.length) return 0;
+  let best=Math.max(gaps[0][0], Math.min(gaps[0][1]-durMs, candidateMs));
+  let bestDist=Math.abs(best-candidateMs);
+  for(const [s,e] of gaps){
+    const c=Math.max(s, Math.min(e-durMs, candidateMs));
+    const d=Math.abs(c-candidateMs);
+    if(d<bestDist){ bestDist=d; best=c; }
+  }
+  return best;
+}
+
+function plannerQuickAddBody(win){
+  const maxMins=Math.max(5, Math.floor((win.endMs-win.startMs)/60000));
+  const presets=[15,30,45,60,90,120].filter(m=>m<=maxMins);
+  const defMin=presets.includes(30)?30:(presets[0]||Math.min(15,maxMins));
+  return '<div class="ubody">'+
+    '<p class="uform-day">'+fmtHM(win.startMs)+' → '+fmtHM(win.endMs)+'</p>'+
+    '<label class="uflabel">Nombre<input type="text" id="vp-add-name" class="uinput" maxlength="80" placeholder="Ej. Gimnasio, Leer, Siesta" autocomplete="off"></label>'+
+    '<div class="uflabel" style="margin-bottom:6px">Duración</div>'+
+    '<div class="vp-presets" id="vp-presets">'+
+    presets.map(m=>`<button type="button" class="vp-chip${m===defMin?' on':''}" data-mins="${m}">${fmtDur(m)}</button>`).join('')+
+    '</div>'+
+    '<label class="uflabel">Minutos<input type="number" id="vp-add-mins" class="uinput" min="5" max="'+maxMins+'" step="5" value="'+defMin+'"></label>'+
+    '<p class="uform-err" id="vp-add-err" hidden></p>'+
+    '<div class="ubtn-row">'+
+    '<button type="button" class="ubtn" id="vp-add-cancel">Cancelar</button>'+
+    '<button type="button" class="ubtn primary" id="vp-add-save">Agregar aquí</button>'+
+    '</div>'+
+    '</div>';
+}
+
+function wirePlannerQuickAdd(root){
+  const nameInp=root.querySelector('#vp-add-name');
+  const minsInp=root.querySelector('#vp-add-mins');
+  const errEl=root.querySelector('#vp-add-err');
+  const chips=Array.from(root.querySelectorAll('#vp-presets .vp-chip'));
+  nameInp.focus();
+  const fail=m=>{errEl.textContent=m;errEl.hidden=false;};
+  chips.forEach(ch=>{
+    ch.addEventListener('click',()=>{
+      minsInp.value=ch.dataset.mins;
+      chips.forEach(c=>c.classList.toggle('on',c===ch));
+    });
+  });
+  minsInp.addEventListener('input',()=>{
+    const v=Number(minsInp.value);
+    chips.forEach(c=>c.classList.toggle('on',Number(c.dataset.mins)===v));
+  });
+  root.querySelector('#vp-add-cancel').addEventListener('click',closeUmodal);
+  const save=()=>{
+    if(!plannerWin) return closeUmodal();
+    const n=nameInp.value.trim();
+    if(!n) return fail('Ponle un nombre al evento.');
+    const mins=Math.round(Number(minsInp.value)||0);
+    if(mins<5) return fail('La duración mínima es 5 minutos.');
+    const durMs=mins*60000;
+    const winEvents=getPlannerEvents(plannerWin);
+    const offset=findFirstFitOffsetInWin(winEvents, durMs, plannerWin);
+    if(offset===null) return fail('No hay suficiente espacio libre continuo en este bloque.');
+    const s=plannerWin.startMs+offset;
+    const e=s+durMs;
+    const arr=personalByDay.get(plannerWin.dayKey)||[];
+    arr.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),name:n,start:s,end:e,steps:[]});
+    arr.sort((a,b)=>a.start-b.start);
+    personalByDay.set(plannerWin.dayKey,arr);
+    savePersonal();
+    closeUmodal();
+    renderPlanner();
+  };
+  root.querySelector('#vp-add-save').addEventListener('click',save);
+  root.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName!=='BUTTON'){e.preventDefault();save();}});
+}
+
+function openPlannerBlockOptions(ev){
+  const nSteps=(ev.steps&&ev.steps.length)?ev.steps.length:0;
+  const body='<div class="ubody">'+
+    '<p class="uform-day">'+escapeHtml(ev.name)+'</p>'+
+    '<p style="color:var(--ink-soft)">Horario actual: <b>'+fmtHM(ev.start)+' – '+fmtHM(ev.end)+'</b> ('+fmtDur(Math.round((ev.end-ev.start)/60000))+')</p>'+
+    '<div class="ubtn-row" style="justify-content:space-between">'+
+    '<button type="button" class="ubtn danger" id="vp-opt-del">Eliminar</button>'+
+    '<span style="display:flex;gap:8px">'+
+    '<button type="button" class="ubtn" id="vp-opt-steps">Pasos'+(nSteps?' ('+nSteps+')':'')+'</button>'+
+    '<button type="button" class="ubtn primary" id="vp-opt-ok">Cerrar</button>'+
+    '</span>'+
+    '</div>'+
+    '</div>';
+  openUmodal('Evento', body, root=>{
+    root.querySelector('#vp-opt-ok').addEventListener('click',closeUmodal);
+    root.querySelector('#vp-opt-steps').addEventListener('click',()=>{
+      if(!plannerWin)return;
+      openStepsModal(plannerWin.dayKey, ev.id, renderPlanner);
+    });
+    root.querySelector('#vp-opt-del').addEventListener('click',()=>{
+      if(plannerWin){
+        const arr=(personalByDay.get(plannerWin.dayKey)||[]).filter(p=>p.id!==ev.id);
+        if(arr.length) personalByDay.set(plannerWin.dayKey,arr);
+        else personalByDay.delete(plannerWin.dayKey);
+        savePersonal();
+      }
+      closeUmodal();
+      renderPlanner();
+    });
+  });
+}
+
+function renderPlanner(){
+  const vp=$('vplanner');
+  const tl=$('timeline');
+  const empty=$('empty');
+  if(!plannerWin||!activeUser){
+    if(vp) vp.hidden=true;
+    return;
+  }
+  tl.hidden=true;
+  empty.classList.remove('on');
+  const line=document.getElementById('nowline');
+  if(line) line.hidden=true;
+
+  const win=plannerWin;
+  const totalMs=win.endMs-win.startMs;
+  const totalMins=Math.max(1, Math.round(totalMs/60000));
+  const trackH=Math.max(260, Math.min(440, Math.round(totalMins*1.8)));
+  const winEvents=getPlannerEvents(win);
+
+  vp.innerHTML=
+    '<div class="vp-head">'+
+      '<div class="vp-title-wrap">'+
+        '<div class="vp-title">Tiempo libre</div>'+
+        '<div class="vp-sub">'+fmtHM(win.startMs)+' → '+fmtHM(win.endMs)+' · '+fmtDur(totalMins)+'</div>'+
+      '</div>'+
+      '<div class="vp-actions">'+
+        '<button type="button" class="vp-btn" id="vpAddBtn">+ Evento</button>'+
+        '<button type="button" class="vp-btn primary" id="vpDoneBtn">Listo</button>'+
+      '</div>'+
+    '</div>'+
+    '<div class="vp-hint">'+
+      '<span>Desliza un bloque arriba o abajo (pasos de 5 min)</span>'+
+      '<span class="vp-readout" id="vpReadout">'+(winEvents.length?winEvents.length+' bloque'+(winEvents.length>1?'s':''):'Vacío')+'</span>'+
+    '</div>'+
+    '<div class="vp-body">'+
+      '<div class="vp-ticks" id="vpTicks" style="height:'+trackH+'px"></div>'+
+      '<div class="vp-track" id="vpTrack" style="height:'+trackH+'px"></div>'+
+    '</div>';
+  vp.hidden=false;
+
+  $('vpDoneBtn').addEventListener('click', closePlanner);
+  $('vpAddBtn').addEventListener('click', ()=>openUmodal('Nuevo en tiempo libre', plannerQuickAddBody(win), wirePlannerQuickAdd));
+
+  const ticksEl=$('vpTicks');
+  const trackEl=$('vpTrack');
+  const readoutEl=$('vpReadout');
+
+  [0, 0.25, 0.5, 0.75, 1].forEach(pct=>{
+    const t=new Date(win.startMs+pct*totalMs);
+    const lbl=document.createElement('span');
+    lbl.className='vp-tick';
+    lbl.style.top=Math.max(4, Math.min(96, pct*100))+'%';
+    lbl.textContent=fmtHM(t.getTime());
+    ticksEl.appendChild(lbl);
+
+    if(pct>0 && pct<1){
+      const gl=document.createElement('div');
+      gl.className='vp-gridline';
+      gl.style.top=(pct*100)+'%';
+      trackEl.appendChild(gl);
     }
+  });
+
+  if(winEvents.length===0){
+    const emp=document.createElement('div');
+    emp.className='vp-empty-track';
+    emp.textContent='Toca "+ Evento" para agregar una actividad y moverla libremente en este horario.';
+    trackEl.appendChild(emp);
+    return;
   }
-  el.textContent=txt;
-  el.hidden=!txt;
+
+  winEvents.forEach(ev=>{
+    const durMs=Math.min(ev.end-ev.start, totalMs);
+    const offsetMs=Math.max(0, Math.min(ev.start-win.startMs, totalMs-durMs));
+    const heightPct=Math.max(11, (durMs/totalMs)*100);
+    const topPct=Math.min((offsetMs/totalMs)*100, 100-heightPct);
+
+    const blk=document.createElement('div');
+    blk.className='vp-block';
+    blk.style.top=topPct.toFixed(2)+'%';
+    blk.style.height=heightPct.toFixed(2)+'%';
+
+    const titleEl=document.createElement('span');
+    titleEl.className='vp-block-title';
+    titleEl.textContent=ev.name;
+
+    const timeEl=document.createElement('span');
+    timeEl.className='vp-block-time';
+    const stepSuffix=(ev.steps&&ev.steps.length)?` · ${ev.steps.length} paso${ev.steps.length>1?'s':''}`:'';
+    timeEl.textContent=fmtHM(win.startMs+offsetMs)+'–'+fmtHM(win.startMs+offsetMs+durMs)+stepSuffix;
+
+    blk.appendChild(titleEl);
+    blk.appendChild(timeEl);
+
+    let drag=null;
+    blk.addEventListener('pointerdown', e=>{
+      e.preventDefault();
+      e.stopPropagation();
+      blk.setPointerCapture(e.pointerId);
+      blk.classList.add('dragging');
+      const rect=trackEl.getBoundingClientRect();
+      const curOffset=Math.max(0, Math.min(ev.start-win.startMs, totalMs-durMs));
+      drag={
+        startY: e.clientY,
+        moved: false,
+        initialOffsetMs: curOffset,
+        trackHeight: Math.max(1, rect.height)
+      };
+      readoutEl.textContent=fmtHM(win.startMs+curOffset)+' – '+fmtHM(win.startMs+curOffset+durMs);
+    });
+
+    blk.addEventListener('pointermove', e=>{
+      if(!drag) return;
+      const dy=e.clientY-drag.startY;
+      if(Math.abs(dy)>4) drag.moved=true;
+      const deltaMs=(dy/drag.trackHeight)*totalMs;
+      const stepMs=5*60000;
+      const snapped=Math.round((drag.initialOffsetMs+deltaMs)/stepMs)*stepMs;
+      const nextOffset=clampNonOverlappingInWin(snapped, durMs, getPlannerEvents(win), ev.id, win);
+      const nextTopPct=Math.min((nextOffset/totalMs)*100, 100-heightPct);
+      blk.style.top=nextTopPct.toFixed(2)+'%';
+      const sMs=win.startMs+nextOffset;
+      const eMs=sMs+durMs;
+      const stepSuffix=(ev.steps&&ev.steps.length)?` · ${ev.steps.length} paso${ev.steps.length>1?'s':''}`:'';
+      timeEl.textContent=fmtHM(sMs)+'–'+fmtHM(eMs)+stepSuffix;
+      readoutEl.textContent=fmtHM(sMs)+' – '+fmtHM(eMs);
+      blk.dataset.pendingOffset=String(nextOffset);
+    });
+
+    const finishDrag=()=>{
+      if(!drag) return;
+      const wasMoved=drag.moved;
+      blk.classList.remove('dragging');
+      const finalOffset=blk.dataset.pendingOffset!==undefined ? Number(blk.dataset.pendingOffset) : drag.initialOffsetMs;
+      delete blk.dataset.pendingOffset;
+      drag=null;
+
+      if(!wasMoved){
+        openPlannerBlockOptions(ev);
+        return;
+      }
+
+      const arr=personalByDay.get(win.dayKey)||[];
+      const target=arr.find(x=>x.id===ev.id);
+      if(target){
+        target.start=win.startMs+finalOffset;
+        target.end=target.start+durMs;
+        arr.sort((a,b)=>a.start-b.start);
+        personalByDay.set(win.dayKey,arr);
+        savePersonal();
+      }
+      renderPlanner();
+    };
+
+    blk.addEventListener('pointerup', finishDrag);
+    blk.addEventListener('pointercancel', finishDrag);
+    trackEl.appendChild(blk);
+  });
 }
+
+/* ================= EVENTOS DERIVADOS (desactivado en edición pública) ================= */
+let derivedByDay=new Map();
+function buildDerived(){ derivedByDay=new Map(); }
+function paintSleepLive(){}
 
 /* ================= LÍNEA DE AHORA ================= */
 function getNowTop(nowMs, startMs, endMs, containerHeight) {
@@ -968,25 +1408,27 @@ function placeNowLine(){
   }
   const pill=line.querySelector('#nowpill'),pct=line.querySelector('#nowpct'),ring=line.querySelector('#nowring');
   const blks=Array.from(tl.querySelectorAll('.blk'));
+  const tlRect=tl.getBoundingClientRect();
   let top=null;
   for(const b of blks){
     const s=+b.dataset.start,e=+b.dataset.end;
     if(e>now){
+      const bTop=b.getBoundingClientRect().top-tlRect.top;
       if(s<=now){
         const pad=12;
         const span=Math.max(b.offsetHeight-2*pad, 12);
         const p=getEventProgress(new Date(now),new Date(s),new Date(e));
-        top=b.offsetTop+pad+p*span;
+        top=bTop+pad+p*span;
         pct.textContent=Math.round(p*100)+'%';
         ring.style.strokeDashoffset=(NOW_C*(1-p)).toFixed(2);
         pill.hidden=false;
-      } else { top=b.offsetTop; pill.hidden=true; }
+      } else { top=bTop; pill.hidden=true; }
       break;
     }
   }
   if(top===null){
     const last=blks[blks.length-1];
-    top=last?last.offsetTop+last.offsetHeight:0;
+    top=last?(last.getBoundingClientRect().top-tlRect.top+last.offsetHeight):0;
     pill.hidden=true;
   }
   line.style.top=top+'px';
@@ -1000,7 +1442,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(placeNowLine);
 function buildBlocks(events){
   /* Omitir "Tiempo libre" y "No disponible" */
   const blocks=events.filter(e=>e.personal||(e.summary!=='Tiempo libre'&&e.summary.toLowerCase()!=='no disponible'))
-    .map(e=>({start:e.start,end:e.end,name:e.summary,walk:false,derived:!!e.derived,personal:!!e.personal,pid:e.personal?e.id:null}));
+    .map(e=>({start:e.start,end:e.end,name:e.summary,walk:false,derived:!!e.derived,personal:!!e.personal,work:!e.personal&&!e.derived,pid:e.personal?e.id:null,steps:Array.isArray(e.steps)?e.steps:[]}));
   blocks.sort((a,b)=>a.start-b.start);
   return{blocks};
 }
@@ -1022,7 +1464,7 @@ function render(){
   $('backTodayChip').hidden=isToday;
 
   const events=byDay.get(selected)||[];
-  const personal=(personalByDay.get(selected)||[]).map(p=>({start:p.start,end:p.end,summary:p.name,personal:true,id:p.id}));
+  const personal=(personalByDay.get(selected)||[]).map(p=>({start:p.start,end:p.end,summary:p.name,personal:true,id:p.id,steps:Array.isArray(p.steps)?p.steps:[]}));
   const derived=derivedByDay.get(selected)||[];
   const hasQueue=events.some(e=>e.summary!=='Tiempo libre'&&e.summary.toLowerCase()!=='no disponible');
   const tl=$('timeline'),empty=$('empty');
@@ -1084,22 +1526,79 @@ function render(){
     html+=`<div class="past-bar"><button type="button" class="past-btn" id="togglePastBtn">${showPastEvents?'↑ Ocultar eventos anteriores':`↓ Ver ${pastCount} eventos anteriores`}</button></div>`;
   }
 
-  html+=visibleRows.map((b,i)=>{
+  const allWork=rows.filter(r=>r.work);
+  const fullWorkStart=allWork.length?allWork[0].start:null;
+  const fullWorkEnd=allWork.length?allWork[allWork.length-1].end:null;
+
+  const renderBlk=(b,i,nextOverride)=>{
     const moment=b.start===b.end;
-    const next=visibleRows[i+1];
-    const showEnd=moment?false:(!next||next.start!==b.end);
-    const cross=!moment&&dayKey(b.end)!==dayKey(b.start);
-    const del=b.personal?`<button type="button" class="pdel" data-pdel="${escapeHtml(b.pid)}" aria-label="Eliminar ${escapeHtml(b.name)}" title="Eliminar">✕</button>`:'';
     const durMin=Math.round((b.end-b.start)/60000);
-    const durBadge=(!b.gap&&!moment&&durMin>0)?`<span class="dur">${fmtDur(durMin)}</span>`:'';
+    if(b.personal&&Array.isArray(b.steps)&&b.steps.length>0){
+      let cursor=b.start;
+      const stepsHtml=b.steps.map(s=>{
+        let meta='';
+        if(s.mins&&s.mins>0){
+          const sEnd=Math.min(b.end, cursor+s.mins*60000);
+          meta=`<span class="step-meta">${fmtHM(cursor)} · ${fmtDur(s.mins)}</span>`;
+          cursor=sEnd;
+        }
+        return `<div class="step-row${s.done?' done':''}">
+          <button type="button" class="step-chk${s.done?' on':''}" data-pid="${escapeHtml(b.pid)}" data-step-toggle="${escapeHtml(s.id)}" aria-label="Marcar ${escapeHtml(s.title)}">${s.done?'✓':''}</button>
+          <span class="step-title">${escapeHtml(s.title)}</span>
+          ${meta}
+        </div>`;
+      }).join('');
+      return `<div class="blk personal pers-group" data-pid="${escapeHtml(b.pid)}" data-start="${b.start}" data-end="${b.end}" style="animation-delay:${i*24}ms">
+        <div class="pers-group-head">
+          <div class="pg-title">${escapeHtml(b.name)}</div>
+          <div class="pg-meta">${fmtHM(b.start)} – ${fmtHM(b.end)}${durMin>0?' · '+fmtDur(durMin):''}</div>
+        </div>
+        <div class="step-list">${stepsHtml}</div>
+      </div>`;
+    }
+    const next=nextOverride!==undefined?nextOverride:visibleRows[i+1];
+    const isSleep=!!b.derived;
+    const showEnd=(moment||isSleep)?false:(!next||next.start!==b.end);
+    const cross=!moment&&dayKey(b.end)!==dayKey(b.start);
+    const durBadge=(!b.gap&&!moment&&!isSleep&&durMin>0)?`<span class="dur">${fmtDur(durMin)}</span>`:'';
     const tStart=`<div class="range">${fmtHM(b.start)}${durBadge}</div>`;
     const tEnd=showEnd?`<div class="range end-range">${fmtHM(b.end)}${cross?'<sup>+1d</sup>':''}</div>`:'';
-    return `<div class="blk${b.walk?' walk':''}${b.derived?' derived':''}${b.gap?' gap':''}" data-start="${b.start}" data-end="${b.end}" style="animation-delay:${i*24}ms">
+    const gapAttr=b.gap?` data-gap-start="${b.start}" data-gap-end="${b.end}"`:'';
+    const persAttr=b.personal?` data-pid="${escapeHtml(b.pid)}"`:'';
+    return `<div class="blk${b.walk?' walk':''}${b.derived?' derived':''}${b.gap?' gap':''}${b.personal?' personal':''}"${gapAttr}${persAttr} data-start="${b.start}" data-end="${b.end}" style="animation-delay:${i*24}ms">
       ${tStart}
-      <div class="name">${escapeHtml(b.name)}${del}</div>
+      <div class="name">${escapeHtml(b.name)}</div>
       ${tEnd}
     </div>`;
-  }).join('');
+  };
+
+  let idx=0;
+  while(idx<visibleRows.length){
+    const b=visibleRows[idx];
+    if(b.work){
+      const group=[];
+      while(idx<visibleRows.length&&visibleRows[idx].work){
+        group.push({row:visibleRows[idx],i:idx});
+        idx++;
+      }
+      const gStart=fullWorkStart!==null?fullWorkStart:group[0].row.start;
+      const gEnd=fullWorkEnd!==null?fullWorkEnd:group[group.length-1].row.end;
+      const gMins=Math.max(0,Math.round((gEnd-gStart)/60000));
+      html+=`<div class="work-group">
+        <div class="work-group-head">
+          <span class="wg-title"><span class="wg-dot"></span>Trabajo</span>
+          <span class="wg-meta">${fmtHM(gStart)} – ${fmtHM(gEnd)} · ${fmtDur(gMins)}</span>
+        </div>
+        ${group.map((g,gi)=>{
+          const nextInGroup=gi<group.length-1?group[gi+1].row:null;
+          return renderBlk(g.row,g.i,nextInGroup);
+        }).join('')}
+      </div>`;
+    }else{
+      html+=renderBlk(b,idx);
+      idx++;
+    }
+  }
 
   tl.innerHTML=html;
   tl.hidden=false;
@@ -1112,7 +1611,7 @@ function render(){
 
 /* ================= NAVEGACIÓN DE DÍA (SWIPE + TÍTULO TÁCTIL) ================= */
 function shift(d){
-  if(!activeUser)return;
+  if(!activeUser||plannerWin)return;
   showPastEvents=false;
   const ms=keyToMs(selected)+d*DAY_MS;
   const dt=new Date(ms);
@@ -1120,6 +1619,7 @@ function shift(d){
   render();
 }
 $('dayTitleBtn').addEventListener('click',()=>{
+  if(plannerWin){ closePlanner(); }
   if(selected!==dayKey(Date.now())){
     showPastEvents=false;
     selected=dayKey(Date.now());
@@ -1136,12 +1636,12 @@ document.addEventListener('keydown',e=>{
 (function(){
   let x0=null,y0=null;
   document.addEventListener('touchstart',e=>{
-    if(!activeUser||!e.touches[0])return;
-    if(!$('umodalback').hidden||!$('authScreen').hidden||e.target.closest('input,textarea,#usermenu')){x0=null;y0=null;return}
+    if(!activeUser||plannerWin||!e.touches[0])return;
+    if(!$('umodalback').hidden||!$('authScreen').hidden||e.target.closest('input,textarea,#usermenu,#vplanner')){x0=null;y0=null;return}
     x0=e.touches[0].clientX;y0=e.touches[0].clientY;
   },{passive:true});
   document.addEventListener('touchend',e=>{
-    if(!activeUser||x0==null||!e.changedTouches[0])return;
+    if(!activeUser||plannerWin||x0==null||!e.changedTouches[0])return;
     const dx=e.changedTouches[0].clientX-x0, dy=e.changedTouches[0].clientY-y0;
     if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.6)shift(dx<0?1:-1);
     x0=null;y0=null;
@@ -1177,7 +1677,7 @@ async function loadData(forceLive, preloadedRawIcs){
 
   // 2. Sincronización en vivo desde el link ICS del perfil activo
   const prof=window.TurnoSession.getProfile(reqUser);
-  const userIcsUrl=(prof&&prof.ics_url)?prof.ics_url:(reqUser==='jholguin'?ICS_URL:'');
+  const userIcsUrl=(prof&&prof.ics_url)?prof.ics_url:'';
 
   if(userIcsUrl){
     if(!hadCache){isSyncingICS=true;render();}
@@ -1195,14 +1695,8 @@ async function loadData(forceLive, preloadedRawIcs){
     if(hadCache){render();return;}
   }
 
-  // 3. Respaldo embebido EXCLUSIVO para jholguin (nunca para amigos)
-  if(reqUser==='jholguin'){
-    indexEvents(EMBEDDED);
-    buildDerived();
-  }else{
-    byDay=new Map();
-    derivedByDay=new Map();
-  }
+  byDay=new Map();
+  derivedByDay=new Map();
   render();
 }
 
@@ -1410,13 +1904,15 @@ function applyProfileIdentity() {
     mono.hidden = false;
   }
 
-  // "Cambios" visible únicamente para el propietario (jholguin)
+  // "Cambios" visible únicamente para el propietario en app Android (no en web pública)
   const cambiosItem = $('menuItemCambios');
-  if (cambiosItem) cambiosItem.hidden = !cfg.isOwner;
+  if (cambiosItem) cambiosItem.hidden = !cfg.isOwner || location.protocol.startsWith('http');
 }
 
 function enterAppWithUser(username, preloadedRawIcs) {
   activeUser = username;
+  plannerWin = null;
+  if ($('vplanner')) { $('vplanner').hidden = true; $('vplanner').innerHTML = ''; }
   selected = dayKey(Date.now());
   showPastEvents = false;
   byDay = new Map();
@@ -1440,7 +1936,8 @@ function enterAppWithUser(username, preloadedRawIcs) {
       applyTheme();
       applyProfileIdentity();
       loadPersonal();
-      render();
+      if (plannerWin) renderPlanner();
+      else render();
     });
   }
 }
@@ -1451,11 +1948,13 @@ function performLogout() {
   closeUmodal();
   closeUserAll();
   activeUser = null;
+  plannerWin = null;
   byDay = new Map();
   personalByDay = new Map();
   derivedByDay = new Map();
   $('timeline').innerHTML = '';
   $('timeline').hidden = true;
+  if ($('vplanner')) { $('vplanner').hidden = true; $('vplanner').innerHTML = ''; }
   $('appShell').hidden = true;
   $('authScreen').hidden = false;
   $('authErr').hidden = true;
@@ -1470,12 +1969,15 @@ function performLogout() {
   const loginForm = $('loginForm');
   const regForm = $('registerForm');
   const authErr = $('authErr');
+  const loginUserInp = $('loginUsername');
 
   function showErr(msg) {
     if (!msg) { authErr.hidden = true; authErr.textContent = ''; return; }
     authErr.textContent = msg;
     authErr.hidden = false;
   }
+
+  loginUserInp.addEventListener('input', () => showErr(''));
 
   function switchTab(mode) {
     const isLogin = mode === 'login';
@@ -1486,7 +1988,7 @@ function performLogout() {
     loginForm.hidden = !isLogin;
     regForm.hidden = isLogin;
     showErr('');
-    if (isLogin) $('loginUsername').focus();
+    if (isLogin) loginUserInp.focus();
     else $('regUsername').focus();
   }
 
@@ -1497,7 +1999,7 @@ function performLogout() {
     e.preventDefault();
     showErr('');
     const btn = $('loginSubmitBtn');
-    const uVal = $('loginUsername').value;
+    const uVal = loginUserInp.value;
     btn.disabled = true;
     btn.textContent = 'Entrando…';
     const res = await window.TurnoSession.loginUsername(uVal);
